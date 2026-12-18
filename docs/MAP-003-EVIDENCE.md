@@ -62,3 +62,25 @@ Tool: Neon SQL Editor, read-only.
 These 27 Preview rows must not be copied to Production.
 
 Still UNKNOWN: shared `map_rate` across instances; Preview live DB outage 503; EN; mobile.
+
+## MAP-005 Human visual — 2026-12-18 17:12–17:13 JST
+
+Device: Chrome DevTools / iPhone SE · 375 × 667  
+HEAD expected: `451fbc5`
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| JA_HERO | PASS | Screenshot |
+| EN_HERO | PASS | Screenshot |
+| JA_MOBILE_MAP | PASS | Screenshot |
+| EN_MOBILE_MAP | PASS | Screenshot |
+| JA_CTA_DISPLAY | PASS | Screenshot |
+| EN_CTA_DISPLAY | PASS | Screenshot |
+| LIVE_DISPLAY | PASS | Screenshot |
+| COUNTRY_ILLUMINATION | PASS | Screenshot |
+| VISIBLE_RANKING_DISPLAY | PASS | Screenshot |
+| JA_EN_COUNT_CONSISTENCY | PASS | Screenshot · 27 reports / 4 regions, matches Neon |
+
+Not confirmed (do not treat as PASS): EN 30-second footer copy; map-tail CTA on full scroll; page-wide horizontal overflow; physical device interaction.
+
+English tooltip truncation: minor UI limit, not a release blocker.

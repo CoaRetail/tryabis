@@ -41,6 +41,25 @@ Prior `DATABASE_INTEGRITY` UNKNOWN (API-only, no SQL session) is superseded for 
 7. Rollback: Vercel Production deploy rollback to previous successful deployment; unset or restore Production `DATABASE_URL` only if that deploy must not talk to Postgres. Do not point Production at Preview.
 8. Watch Neon free-tier storage/compute in the Neon console (Try ABIS project). No paid plan.
 
+## MAP-005
+
+JA/EN hero, mobile map, CTA, LIVE, beacons, ranking, 27/4 matching Neon: PASS within screenshots.  
+Still UNKNOWN and awaiting explicit Human risk acceptance: `SHARED_RATE_LIMIT`, `PREVIEW_DB_FAILURE_503`.
+
+## Go-live sequence (do not run until Human approval)
+
+1. Human accepts residual UNKNOWN and approves release.
+2. Confirm Neon production branch is empty (0 `map_entries`, 0 `map_totals`).
+3. Set Vercel Production `DATABASE_URL` to that branch only (Secret).
+4. Confirm Preview still uses the Preview branch (27 test rows stay there).
+5. Merge PR #2 to `main`.
+6. Confirm Vercel Production deploy of that SHA.
+7. Check JA/EN on `https://tryabis.coaretail.com`.
+8. Confirm map LIVE with 0 reports and 0 regions.
+9. Watch Neon usage and reject anomalous POSTs; no Production POST during the audit.
+
+Do not restore Preview’s 27 rows into Production.
+
 ## Residual risk if UNKNOWN is accepted
 
 A single Vercel region/instance can rate-limit one hashed IP. Another instance without a shared `map_rate` row yet could accept extra POSTs until both hit Postgres. Burst abuse is bounded by origin checks, UUID rules, and 256-byte bodies. Not a booking/payment path.
