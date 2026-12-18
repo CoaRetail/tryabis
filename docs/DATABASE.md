@@ -32,9 +32,21 @@ Schema is created on first successful connection (`CREATE TABLE IF NOT EXISTS`).
 
 ## Runtime
 
-If `DATABASE_URL` is empty or the query fails:
+If `DATABASE_URL` is empty:
 
 - `GET /api/participation` returns HTTP 503
-- `POST /api/participation` returns HTTP 503
+- `POST /api/participation` returns HTTP 503 after local in-memory rate limiting
 - the landing page still renders
 - the map shows OFFLINE, not a fake zero total
+
+If `DATABASE_URL` is set and PostgreSQL fails:
+
+- `GET` and `POST` return HTTP 503
+- shared `map_rate` is used only after `ensureSchema()` succeeds
+- there is no in-memory rate-limit fallback (Preview/Production)
+
+Local without `DATABASE_URL` is the only case that uses process memory for rate limiting. That path is not equivalent to production.
+
+## Rate-limit identity
+
+On Vercel, `x-forwarded-for` is overwritten by the platform to block client spoofing. This app hashes, in order: `x-vercel-forwarded-for`, `x-real-ip`, then `x-forwarded-for`. Raw IPs are not stored.

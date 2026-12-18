@@ -4,7 +4,7 @@ import { loadCounts, parseParticipationBody, registerEntry } from "@/src/partici
 import { clientBucket, rateLimit } from "@/src/rate-limit";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 30;
 
 function json(
   payload: object,
@@ -57,7 +57,9 @@ export async function GET() {
 
 export async function POST(request: Request) {
   if (!allowedOrigin(request)) return json({ error: "origin" }, 403);
-  if (!(await rateLimit(clientBucket(request)))) return json({ error: "rate" }, 429);
+  const decision = await rateLimit(clientBucket(request));
+  if (decision === "unavailable") return unavailable();
+  if (decision === "limited") return json({ error: "rate" }, 429);
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") {
     return json({ error: "json" }, 415);
   }
