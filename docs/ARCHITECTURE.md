@@ -1,0 +1,29 @@
+# Architecture
+
+Try ABIS is a Next.js App Router site that serves the v8 campaign HTML from the server so the original layout, CSS, and client scripts remain intact.
+
+## Request flow
+
+- `/` redirects to `/ja` or `/en` from `Accept-Language` (query `lang` still honored).
+- `/ja` and `/en` are Node.js route handlers that inject origin, map places, robots, hreflang, JSON-LD, and public config.
+- Static files live in `public/` (`site.css`, `site.js`, `world.js`, fonts, images).
+- `GET`/`POST /api/participation` store country-level map entries.
+
+## Data stored
+
+Participation rows store only:
+
+- SHA-256 of a client-generated UUID v4 (`receipt`)
+- ISO country code
+
+No names, emails, phone numbers, IP addresses, booking details, or AI transcripts are written.
+
+## Challenge gate
+
+`CHALLENGE_ENABLED` defaults to false. Booking prompts and business URLs are omitted until that flag is true and `CHALLENGE_BUSINESS_URL` is a public `https` URL that is not a private test host.
+
+## External AI links
+
+Links in `public/site.js` open vendor sites in a new tab. They are not partnership claims.
+
+Muse in v8 pointed at `muse.ai` (unrelated video hosting). The shipped link is `https://cursor.com/` pending a confirmed public Muse chat URL.
