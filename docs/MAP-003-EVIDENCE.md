@@ -33,3 +33,9 @@ Production `DATABASE_URL` was Preview-only at setup. Production GET must stay em
 ## Rate limit
 
 Single-browser HTTP 429 is not a PASS for cross-instance shared `map_rate`.
+
+## MAP-004 Human retest
+
+TOTAL 18 · PASS 17 · FAIL 0 · UNKNOWN 1
+
+Do not treat the 16:46 snapshot (8 / US4 / GB3 / JP1) as a hardcoded baseline for later runs.
