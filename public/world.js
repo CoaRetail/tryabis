@@ -8,6 +8,7 @@
   let names,fmt,asOf,data=null,fresh=false,example=new URLSearchParams(location.search).get('map')==='sample',picked='',busy=false,visible=false;
   let key='',timeout,requestNo=0;
   let ticket;
+  let suggested='';
   const name=code=>names.of(code)||code;
   const count=n=>fmt.format(n)+t('件',n===1?' entry':' entries');
 
@@ -21,7 +22,7 @@
     const list=[['— '+t('国・地域を選択','Select your region')+' —',''],
       ...priority.map(c=>[name(c),c]),
       ...sorted.filter(c=>!priority.includes(c)).map(c=>[name(c),c])];
-    options('entry-region',list,'');
+    options('entry-region',list,$('entry-region').value||suggested||'');
     key='';checkEntry();render();
   }
   function render(){
@@ -94,21 +95,22 @@
       row.setAttribute('aria-pressed',String(row.dataset.region===picked));
     });
   }
-  function snapshot(json){
-    if(!Number.isFinite(json?.asOf)||typeof json.counts!=='object'||!json.counts ||
+  function snapshot(json,force){
+    if(json?.error||!Number.isFinite(json?.asOf)||typeof json.counts!=='object'||!json.counts ||
       !Object.entries(json.counts).every(([c,n])=>Object.hasOwn(places,c)&&Number.isSafeInteger(n)&&n>0))throw Error();
+    if(!force && Number.isFinite(asOf) && json.asOf < asOf)return;
     data=json.counts;asOf=json.asOf;fresh=true;
   }
   function schedule(){
     clearTimeout(timeout);
-    if(visible&&!document.hidden&&!example)timeout=setTimeout(sync,10000);
+    if(visible&&!document.hidden&&!example)timeout=setTimeout(sync,30000);
   }
   async function sync(){
     if(example||busy||ticket?.sending)return;
     const seq=++requestNo;
     busy=true;render();
     try{
-      const r=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(8500)});
+      const r=await fetch(endpoint,{signal:AbortSignal.timeout(8500)});
       if(!r.ok)throw Error();
       const json=await r.json();
       if(seq===requestNo)snapshot(json);
@@ -168,7 +170,7 @@
       if(!response.ok)throw Error();
       const json=await response.json();
       if(seq===requestNo){
-        snapshot(json);
+        snapshot(json,true);
         if(example)updateLink(false);
         example=false;picked=active.region;key='';
         render();
@@ -181,6 +183,15 @@
     }
   };
   newTest();busy=true;translate();busy=false;
+  fetch('/api/geo',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(typeof j?.country==='string' && Object.hasOwn(places,j.country)){
+      suggested=j.country;
+      if(!$('entry-region').value){
+        $('entry-region').value=suggested;
+        checkEntry();
+      }
+    }
+  }).catch(()=>{});
   window.challengeMap={newTest,checkEntry,translate};
   new IntersectionObserver(entries=>{
     visible=entries[0].isIntersecting;

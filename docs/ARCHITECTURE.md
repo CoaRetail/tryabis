@@ -8,6 +8,7 @@ Try ABIS is a Next.js App Router site that serves the v8 campaign HTML from the 
 - `/ja` and `/en` are Node.js route handlers that inject origin, map places, robots, hreflang, JSON-LD, and public config.
 - Static files live in `public/` (`site.css`, `site.js`, `world.js`, fonts, images).
 - `GET`/`POST /api/participation` store country-level map entries.
+- `GET /api/geo` returns a suggested ISO country from `x-vercel-ip-country`. It is `private, no-store` so cached HTML cannot leak another visitor’s country.
 
 ## Data stored
 
@@ -17,6 +18,8 @@ Participation rows store only:
 - ISO country code
 
 No names, emails, phone numbers, IP addresses, booking details, or AI transcripts are written.
+
+Rate-limit buckets are SHA-256 prefixes with a one-minute window. GET totals may be cached at the CDN for 30 seconds. POST responses are never cached.
 
 ## Challenge gate
 
