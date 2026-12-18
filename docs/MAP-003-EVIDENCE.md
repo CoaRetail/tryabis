@@ -39,3 +39,26 @@ Single-browser HTTP 429 is not a PASS for cross-instance shared `map_rate`.
 TOTAL 18 · PASS 17 · FAIL 0 · UNKNOWN 1
 
 Do not treat the 16:46 snapshot (8 / US4 / GB3 / JP1) as a hardcoded baseline for later runs.
+
+## MAP-004 Neon SQL (read-only) — 2026-12-18 17:04–17:05 JST
+
+Project: Try ABIS · branch: `preview` · database: `neondb`  
+Tool: Neon SQL Editor, read-only.
+
+| Check | Value | Result |
+| --- | --- | --- |
+| entry_count | 27 | — |
+| total_count | 27 | — |
+| unique_receipts | 27 | — |
+| DE entries / totals | 1 / 1 | PASS |
+| GB | 15 / 15 | PASS |
+| JP | 3 / 3 | PASS |
+| US | 8 / 8 | PASS |
+| TOTAL_COUNT_INTEGRITY | 27 = 27 | PASS |
+| COUNTRY_COUNT_INTEGRITY | all countries match | PASS |
+| RECEIPT_UNIQUENESS | 27 unique | PASS |
+| DATABASE_INTEGRITY | Preview | PASS |
+
+These 27 Preview rows must not be copied to Production.
+
+Still UNKNOWN: shared `map_rate` across instances; Preview live DB outage 503; EN; mobile.

@@ -14,11 +14,13 @@ PR #2 · `feat/global-challenge-map` · no merge to `main` in this document.
 
 The remaining UNKNOWN is treated as `rate_limit_shared_across_instances` unless Human names another test.
 
+Prior `DATABASE_INTEGRITY` UNKNOWN (API-only, no SQL session) is superseded for Preview by the 17:04 JST Neon read, but the UNKNOWN history stays in the table below.
+
 ## Remaining items
 
 | Item | Result | Notes |
 | --- | --- | --- |
-| `map_entries` vs `map_totals` SQL | UNKNOWN | No Neon SQL session. API UI 8 = 4+3+1. Table-level checksum not run. |
+| `map_entries` vs `map_totals` SQL | PASS (Preview 17:04 JST) | Was UNKNOWN until Neon SQL Editor read-only audit. |
 | Shared `map_rate` across instances | UNKNOWN | Free/Preview: one browser, one client. 429 is not multi-instance evidence. |
 | DB fail-closed 503 | PASS isolated / UNKNOWN on Preview | Local `DATABASE_URL` unset: GET/POST 503. Preview live disconnect not injected. |
 | UI rollback vs stale GET | PASS (display) | After GET HIT with empty body, UI stayed LIVE at 8, not 0. |
