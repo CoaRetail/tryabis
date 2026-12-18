@@ -24,9 +24,12 @@ Production:
 
 Preview:
 
-- `CHALLENGE_ENABLED=false`
+- `CHALLENGE_ENABLED=true` only after Human Preview env approval (see `docs/RESERVE-PUBLIC-PREVIEW.md`)
+- `CHALLENGE_BUSINESS_URL` from env (do not hardcode). Temporary approved origin: `https://abis-reserve-e2e-rc21-20261209.instawp.site/`
 - `PUBLIC_INDEXING=false`
 - `DATABASE_URL` preview-only connection string (optional)
+
+Production challenge remains off until a separate Human enablement.
 
 Preview hosts (`*.vercel.app`) stay `noindex` even if `PUBLIC_INDEXING=true`.
 

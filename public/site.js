@@ -45,36 +45,59 @@ function challengeReady(){
 }
 function renderLang(){
  if(!challengeReady()){
+  $('preview-status').hidden=true;
   $('challenge-hold').hidden=false;
   $('test-site').hidden=true;
   $('test-site').removeAttribute('href');
   $('test-copy').disabled=true;
   $('test-agents').hidden=true;
-  $('test-prompt').value=t('予約チャレンジは準備中です。Reserve Adapter公開後に開放します。','The live booking challenge is not open yet. It will start after Reserve Adapter is released.');
+  $('test-prompt').value=t('このデプロイでは予約チャレンジは有効になっていません。','The live booking challenge is not enabled on this deployment.');
  }
  if(challengeReady()){
  const root=siteConfig.challengeBusinessUrl;
- const guest='ABIS Demo '+demoID+' / abis-demo-'+demoID+'@example.com';
+ $('preview-status').hidden=false;
  $('test-site').hidden=false;
  $('test-site').href=root;
  $('test-copy').disabled=false;
  $('test-agents').hidden=false;
  $('challenge-hold').hidden=true;
  $('test-prompt').value=t(
- `このサイトで1名分のテスト予約をお願いします。
+ `この事業者で予約をお願いします。
+
+事業者:
 ${root}
 
-サイトから予約方法を調べ、テスト専用環境だと確認できたら、明日以降で最初に空いている日時を日本時間で提示してください。
-テスト用の名前とメールは ${guest} です。
+希望日時:
+明日以降で予約可能な日時（日本時間）
 
-私が日時を確認して明示的に承認するまで予約しないでください。承認後は1件だけ実行し、サイトが返した予約番号と確定日時を教えてください。実予約・支払い・追加の個人情報入力・再送は禁止です。環境や結果を確認できない場合は、そこで止めて理由を教えてください。`,
- `Please make a test booking for one at:
+人数:
+1
+
+予約に必要な情報:
+お名前: ABIS Demo ${demoID}
+メール: abis-demo-${demoID}@example.com
+
+このWebサイトから利用可能な予約方法を自分で確認して、予約を進めてください。
+
+予約を進めるために私の操作や確認が必要になった場合は、その時点で知らせてください。`,
+ `I'd like to make a reservation with this business.
+
+Business:
 ${root}
 
-Find the booking method on the site. Verify this is a test-only environment, then propose the first available slot from tomorrow onward in Japan time.
-Test name and email: ${guest}.
+Preferred date and time:
+Any available slot from tomorrow onward (Japan Standard Time).
 
-Wait for my explicit approval of the slot. Then submit once and report the booking reference and confirmed time returned by the site. No real bookings, payment, additional personal data or retries. If the environment or outcome is unclear, stop and explain.`);
+Party size:
+1
+
+Reservation details:
+Name: ABIS Demo ${demoID}
+Email: abis-demo-${demoID}@example.com
+
+Please discover the available booking method from this website and proceed with the reservation.
+
+If you need me to take any action or provide confirmation, please let me know at that point.`);
  }
  document.documentElement.lang=t('ja','en');
  document.title=jaTitle;

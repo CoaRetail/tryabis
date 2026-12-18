@@ -20,7 +20,7 @@ No names, emails, phone numbers, IP addresses, booking details, or AI transcript
 
 ## Challenge gate
 
-`CHALLENGE_ENABLED` defaults to false. Booking prompts and business URLs are omitted until that flag is true and `CHALLENGE_BUSINESS_URL` is a public `https` URL that is not a private test host.
+`CHALLENGE_ENABLED` defaults to false. Booking prompts and business URLs are omitted until that flag is true and `CHALLENGE_BUSINESS_URL` is a public `https` URL. InstaWP hosts are blocked except one Human-authorized exact origin documented in `docs/RESERVE-PUBLIC-PREVIEW.md`. `.local` hosts remain blocked.
 
 ## External AI links
 
