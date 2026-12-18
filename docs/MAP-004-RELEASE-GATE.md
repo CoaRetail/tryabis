@@ -24,10 +24,10 @@ Prior `DATABASE_INTEGRITY` UNKNOWN (API-only, no SQL session) is superseded for 
 | Shared `map_rate` across instances | UNKNOWN | Free/Preview: one browser, one client. 429 is not multi-instance evidence. |
 | DB fail-closed 503 | PASS isolated / UNKNOWN on Preview | Local `DATABASE_URL` unset: GET/POST 503. Preview live disconnect not injected. |
 | UI rollback vs stale GET | PASS (display) | After GET HIT with empty body, UI stayed LIVE at 8, not 0. |
-| JA | PASS | 30-second copy visually confirmed. |
-| EN | UNKNOWN | No separate EN screenshot in this gate. |
-| Mobile | UNKNOWN | No dedicated mobile retest in this gate. |
-| Preview vs Production | PASS (config + GET) | Preview has Neon + 8 rows. Production GET still `{"counts":{}}`. Preview data not copied. |
+| JA | PASS | 30-second copy + MAP-005 screenshots. |
+| EN | PASS (screenshots) | Hero/map/CTA. EN footer 30s copy unconfirmed (history: UNKNOWN). |
+| Mobile | PASS (375×667 screenshots) | Physical device and overflow unconfirmed (history: UNKNOWN). |
+| Preview vs Production | PASS (config + GET) | Preview Neon 27 rows. Production GET still `{"counts":{}}`. Do not copy Preview data. |
 | Production GET unchanged | PASS | Read-only 2026-12-18: empty counts, `no-store`. |
 
 ## Release preparation (do not apply yet)
