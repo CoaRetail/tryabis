@@ -1,10 +1,9 @@
 (async () => {
   const ALLOWED_HOST = "tryabis-git-feat-global-challenge-map-cme-asia.vercel.app";
-  const PRODUCTION_HOSTS = ["tryabis.coaretail.com", "www.tryabis.coaretail.com"];
   const rows = [];
   const report = () => {
     const payload = {
-      authority: "TRYABIS-MAP-002",
+      authority: "TRYABIS-MAP-003",
       host: location.host,
       stopped: rows.some((r) => r.result === "STOP"),
       tests: rows,
@@ -14,28 +13,20 @@
     return payload;
   };
   const record = (name, result, detail) => {
-    const row = { name, result, detail: detail == null ? "" : String(detail) };
+    const row = { name, result, detail: String(detail || "") };
     rows.push(row);
     console.log(result, name, row.detail);
   };
-
-  if (PRODUCTION_HOSTS.includes(location.host) || /(?:^|\.)coaretail\.com$/i.test(location.host)) {
-    record("host_guard", "STOP", "production_or_coaretail_domain");
-    return report();
-  }
-  if (location.host !== ALLOWED_HOST) {
-    record("host_guard", "STOP", "not_allowed_preview_host");
-    return report();
-  }
-  if (location.protocol !== "https:") {
-    record("host_guard", "STOP", "https_required");
+  if (/(?:^|\.)coaretail\.com$/i.test(location.host) || location.host !== ALLOWED_HOST || location.protocol !== "https:") {
+    record("host_guard", "STOP", location.host);
     return report();
   }
   record("host_guard", "PASS", ALLOWED_HOST);
 
   const origin = "https://" + ALLOWED_HOST;
   const uuid = () => crypto.randomUUID();
-  const req = async (method, path, body) => {
+  const n = (counts, code) => (counts && Number.isFinite(counts[code]) ? counts[code] : 0);
+  const req = async (method, path, body, cacheMode) => {
     const headers = { Accept: "application/json" };
     if (body) headers["Content-Type"] = "application/json";
     const res = await fetch(origin + path, {
@@ -43,7 +34,7 @@
       headers,
       body: body ? JSON.stringify(body) : undefined,
       credentials: "include",
-      cache: "no-store",
+      cache: cacheMode || (method === "GET" ? "default" : "no-store"),
       mode: "same-origin",
     });
     let json = {};
@@ -53,15 +44,12 @@
       json = {};
     }
     const counts =
-      json && typeof json.counts === "object" && json.counts && !Array.isArray(json.counts)
-        ? json.counts
-        : null;
+      json && typeof json.counts === "object" && json.counts && !Array.isArray(json.counts) ? json.counts : null;
     return {
       status: res.status,
       error: typeof json.error === "string" ? json.error : "",
       counts,
       asOf: Number.isFinite(json.asOf) ? json.asOf : null,
-      country: Object.prototype.hasOwnProperty.call(json, "country") ? json.country : undefined,
       cacheControl: res.headers.get("cache-control") || "",
       vercelCache: res.headers.get("x-vercel-cache") || "",
     };
@@ -69,73 +57,106 @@
 
   const g1 = await req("GET", "/api/participation");
   const dbOk = g1.status === 200 && g1.counts !== null && !g1.error;
-  record("preview_db_get", dbOk ? "PASS" : "FAIL", "status=" + g1.status + " error=" + (g1.error || "none"));
+  record("preview_db_get", dbOk ? "PASS" : "FAIL", "status=" + g1.status);
   if (!dbOk) {
     record("post_tests", "STOP", "preview_db_not_confirmed");
     return report();
   }
-  record("get_cache_control", /s-maxage=30/.test(g1.cacheControl) ? "PASS" : "FAIL", g1.cacheControl);
+
   const g1b = await req("GET", "/api/participation");
+  const cdnUsed = /HIT|STALE|MISS/.test(g1.vercelCache + " " + g1b.vercelCache);
+  const sMaxAgeVisible = /s-maxage=30/.test(g1.cacheControl);
   record(
-    "cdn_headers_observed",
-    "PASS",
-    "first=" + (g1.vercelCache || "none") + " second=" + (g1b.vercelCache || "none"),
+    "get_cache_control",
+    cdnUsed || sMaxAgeVisible ? "PASS" : "FAIL",
+    "cacheControl=" + g1.cacheControl + " x-vercel-cache=" + (g1.vercelCache || "none") + "/" + (g1b.vercelCache || "none") + " note=Vercel_strips_s-maxage_to_browser",
   );
+
+  const before = { jp: n(g1.counts, "JP"), us: n(g1.counts, "US"), gb: n(g1.counts, "GB") };
 
   const id = uuid();
   const post = await req("POST", "/api/participation", { country: "JP", id });
-  const jp = post.counts && post.counts.JP;
-  record("first_insert_jp", post.status === 200 && jp >= 1 ? "PASS" : "FAIL", "status=" + post.status + " jp=" + jp);
+  record(
+    "post_immediate_jp",
+    post.status === 200 && n(post.counts, "JP") === before.jp + 1 ? "PASS" : "FAIL",
+    "before=" + before.jp + " after=" + n(post.counts, "JP") + " status=" + post.status,
+  );
   record("post_no_store", /no-store/.test(post.cacheControl) ? "PASS" : "FAIL", post.cacheControl);
 
   const replay = await req("POST", "/api/participation", { country: "JP", id });
   record(
     "same_receipt_replay",
-    replay.status === 200 && replay.counts && replay.counts.JP === jp ? "PASS" : "FAIL",
-    "status=" + replay.status + " jp=" + (replay.counts && replay.counts.JP),
+    replay.status === 200 && n(replay.counts, "JP") === n(post.counts, "JP") ? "PASS" : "FAIL",
+    "jp=" + n(replay.counts, "JP"),
   );
 
   const conflict = await req("POST", "/api/participation", { country: "US", id });
   record("same_receipt_other_country", conflict.status === 409 ? "PASS" : "FAIL", "status=" + conflict.status);
 
-  const badId = await req("POST", "/api/participation", { country: "JP", id: "not-a-uuid" });
-  record("invalid_uuid", badId.status === 400 ? "PASS" : "FAIL", "status=" + badId.status);
+  const dupId = uuid();
+  const [a, b] = await Promise.all([
+    req("POST", "/api/participation", { country: "DE", id: dupId }),
+    req("POST", "/api/participation", { country: "DE", id: dupId }),
+  ]);
+  const deStatuses = [a.status, b.status].sort().join(",");
+  const deNs = [n(a.counts, "DE"), n(b.counts, "DE")];
+  record(
+    "same_receipt_concurrent",
+    a.status === 200 && b.status === 200 && deNs[0] === deNs[1] ? "PASS" : "FAIL",
+    "status=" + deStatuses + " de=" + deNs.join("/"),
+  );
 
-  const badCountry = await req("POST", "/api/participation", { country: "ZZ", id: uuid() });
-  record("invalid_country", badCountry.status === 400 ? "PASS" : "FAIL", "status=" + badCountry.status);
+  record("invalid_uuid", (await req("POST", "/api/participation", { country: "JP", id: "not-a-uuid" })).status === 400 ? "PASS" : "FAIL");
+  record("invalid_country", (await req("POST", "/api/participation", { country: "ZZ", id: uuid() })).status === 400 ? "PASS" : "FAIL");
 
+  const usBefore = n((await req("POST", "/api/participation", { country: "JP", id: uuid() })).counts, "US");
   const concurrent = await Promise.all(
     Array.from({ length: 4 }, () => req("POST", "/api/participation", { country: "US", id: uuid() })),
   );
+  const usPosts = concurrent.map((r) => n(r.counts, "US"));
+  const usMax = Math.max(...usPosts, 0);
   record(
-    "concurrent_us_inserts",
+    "concurrent_us_http",
     concurrent.every((r) => r.status === 200) ? "PASS" : "FAIL",
     concurrent.map((r) => r.status).join(","),
   );
-
-  const after = await req("GET", "/api/participation");
   record(
-    "get_after_post",
-    after.status === 200 && after.counts !== null ? "PASS" : "FAIL",
-    "status=" + after.status + " vercelCache=" + (after.vercelCache || "none") + " getJp=" + (after.counts && after.counts.JP) + " postJp=" + jp,
+    "concurrent_us_totals_delta",
+    concurrent.every((r) => r.status === 200) && usMax === usBefore + 4 ? "PASS" : "FAIL",
+    "usBefore=" + usBefore + " usMaxFromPost=" + usMax,
   );
 
-  const geo = await req("GET", "/api/geo");
+  const staleGet = await req("GET", "/api/participation");
   record(
-    "geo_no_store",
-    geo.status === 200 && /no-store/.test(geo.cacheControl) ? "PASS" : "FAIL",
-    "status=" + geo.status,
+    "stale_get_may_lag_post",
+    staleGet.status === 200 ? "PASS" : "FAIL",
+    "vercelCache=" + (staleGet.vercelCache || "none") + " getJp=" + n(staleGet.counts, "JP") + " postJp=" + n(post.counts, "JP") + " postAsOf=" + post.asOf + " getAsOf=" + staleGet.asOf,
   );
+
+  record("cdn_wait_start", "PASS", "waiting_32s");
+  await new Promise((r) => setTimeout(r, 32000));
+  const freshGet = await req("GET", "/api/participation");
+  record(
+    "cdn_converged_after_30s",
+    freshGet.status === 200 && n(freshGet.counts, "JP") >= n(post.counts, "JP") && n(freshGet.counts, "US") >= usMax ? "PASS" : "FAIL",
+    "vercelCache=" + (freshGet.vercelCache || "none") + " jp=" + n(freshGet.counts, "JP") + " us=" + n(freshGet.counts, "US"),
+  );
+
+  const geo = await req("GET", "/api/geo", undefined, "no-store");
+  record("geo_no_store", geo.status === 200 && /no-store/.test(geo.cacheControl) ? "PASS" : "FAIL", geo.cacheControl);
 
   let limited = false;
+  let limitedStatus = 0;
   for (let i = 0; i < 16; i++) {
     const r = await req("POST", "/api/participation", { country: "GB", id: uuid() });
     if (r.status === 429) {
       limited = true;
+      limitedStatus = 429;
       break;
     }
   }
-  record("rate_limit_429", limited ? "PASS" : "FAIL", limited ? "429" : "no_429_in_16");
+  record("rate_limit_429", limited ? "PASS" : "FAIL", "status=" + limitedStatus);
+  record("rate_limit_shared_across_instances", "UNKNOWN", "single_browser_cannot_prove_multi_instance_map_rate");
 
   return report();
 })();

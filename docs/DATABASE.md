@@ -47,6 +47,8 @@ If `DATABASE_URL` is set and PostgreSQL fails:
 
 Local without `DATABASE_URL` is the only case that uses process memory for rate limiting. That path is not equivalent to production.
 
+GET totals send `Cache-Control: public, s-maxage=30, stale-while-revalidate=30`. Vercel CDN strips `s-maxage` and `stale-while-revalidate` before the browser (see Vercel caching docs). Judge CDN behavior with `x-vercel-cache` (`HIT` / `STALE` / `MISS`), not with `s-maxage` in DevTools.
+
 ## Rate-limit identity
 
 On Vercel, `x-forwarded-for` is overwritten by the platform to block client spoofing. This app hashes, in order: `x-vercel-forwarded-for`, `x-real-ip`, then `x-forwarded-for`. Raw IPs are not stored.
