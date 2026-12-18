@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="%%LANG%%">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESCRIPTION%%">
+<meta name="robots" content="%%ROBOTS%%">
+<meta name="theme-color" content="#090908">
+%%CANONICAL_BLOCK%%
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Try ABIS">
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%DESCRIPTION%%">
+<meta property="og:url" content="%%OG_URL%%">
+<meta property="og:image" content="%%OG_IMAGE%%">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Try ABIS — AI Reservation Challenge">
+<meta name="twitter:image" content="%%OG_IMAGE%%">
+<meta name="twitter:image:alt" content="Try ABIS — AI Reservation Challenge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%TITLE%%">
+<meta name="twitter:description" content="%%DESCRIPTION%%">
+<script type="application/ld+json">%%JSONLD%%</script>
+<script id="site-config" type="application/json">%%SITE_CONFIG%%</script>
+<link rel="icon" href="abis.png">
+<link rel="preload" href="fonts/jp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="cover.webp" as="image">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="/world.css">
+<script id="places" type="application/json">%%PLACES%%</script>
+<script src="site.js" defer></script>
+<script src="/world.js" defer></script>
+</head>
+<body id="top" data-challenge="%%CHALLENGE_ATTR%%">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m0 11-6.8-4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/><path stroke="none" fill="currentColor" d="M12 5.5C13 10 14 11 18.5 12 14 13 13 14 12 18.5 11 14 10 13 5.5 12 10 11 11 10 12 5.5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16h-.5A1.5 1.5 0 0 1 3 14.5v-10A1.5 1.5 0 0 1 4.5 3h10A1.5 1.5 0 0 1 16 4.5V5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+<symbol id="hamburger" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
+</svg>
+<header class="head">
+ <div class="headin">
+  <a href="#top" class="brand"><img src="abis.png" alt="" width="38" height="38">ABIS</a>
+  <nav id="nav"><a href="#world" data-en="World map">世界地図</a><a href="#about" data-en="About">実験について</a><a href="#challenge" data-en="How to join">参加方法</a><a href="#faq" data-en="FAQ">よくある質問</a></nav>
+  <div class="utilities">
+   <div class="lang"><svg class="i"><use href="#globe"/></svg><button id="ja" lang="ja" aria-label="日本語" aria-pressed="true">JA</button><span>/</span><button id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+   <button class="share-top" id="share-top" aria-label="シェア / Share"><svg class="i"><use href="#share"/></svg><span data-en="Share">シェア</span></button>
+   <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="メニュー / Menu"><svg class="i"><use href="#hamburger"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="visual"><img src="cover.webp" width="1838" height="856" alt="" fetchpriority="high" id="hero-img"></div>
+ <div class="hero-in wrap">
+  <div class="eyebrow"><span class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>AI BOOKING CHALLENGE</div>
+  <h1 data-en="Can <em>AI</em> book<br>your business?">あなたのお店を、<br><em>AI</em>は予約できる？</h1>
+  <p class="intro" data-en="Give your AI assistant your website URL. See how far it gets toward a booking, without placing one.">お店のURLを、いつものAIに渡すだけ。<br>予約直前まで進めるか、試してみよう。</p>
+  <div class="actions">
+   <a class="btn primary" href="#challenge"><svg class="i"><use href="#scan"/></svg><span data-en="Start challenge">チャレンジを始める</span></a>
+   <button class="play" id="demo-open"><span class="playicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5.5a1 1 0 0 1 1.5-.9l11 6.5a1 1 0 0 1 0 1.8l-11 6.5a1 1 0 0 1-1.5-.9Z"/></svg></span><span data-en="Watch demo">デモを見る</span></button>
+  </div>
+ </div>
+ <div class="signature"><strong>#</strong>TryABIS</div>
+</section>
+<div class="try" id="try-with">
+ <div class="try-in">
+  <span class="try-lab">TRY WITH</span>
+  <div class="assistants">
+   <span class="gpt"><img src="icons/openai.svg" alt="">ChatGPT</span>
+   <span><img src="icons/claude.svg" alt=""><img src="icons/claude-text.svg" alt="Claude"></span>
+   <span><img src="icons/gemini.svg" alt=""><img src="icons/gemini-text.svg" alt="Gemini"></span>
+   <span><img src="icons/grok.svg" alt=""><img src="icons/grok-text.svg" alt="Grok"></span>
+   <span class="muse"><img src="icons/muse.svg" alt="">Muse</span>
+  </div>
+ </div>
+</div>
+<section class="world" id="world" aria-labelledby="world-title">
+ <div class="wrap">
+  <div class="world-head">
+   <div>
+    <div class="eyebrow line">GLOBAL CHALLENGE MAP</div>
+    <h2 id="world-title" data-en="Participation worldwide">世界の参加状況</h2>
+   </div>
+   <div class="world-controls">
+    <div class="sync">
+     <b id="map-state"></b>
+     <span id="asof"></span>
+     <button id="sync-now" aria-label="最新の集計を取得 / Refresh totals">
+       <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m20 4 0 6h-6M4 20v-6h6"/><path d="M4.3 9A8.3 8.3 0 0 1 20 9.5m-.3 5.5A8.3 8.3 0 0 1 4 14.5"/></svg>
+     </button>
+    </div>
+    <button id="example" aria-pressed="false"></button>
+   </div>
+  </div>
+  <div id="world-view">
+   <div class="map-visual">
+    <div id="atlas">
+     <img src="/earth.svg" width="1200" height="565" alt="" loading="lazy">
+     <div id="beacons"></div>
+     <div id="map-label" hidden></div>
+    </div>
+    <div class="legend"><span id="legend-label"></span><a href="/map-sources.txt" target="_blank" rel="noopener">Natural Earth · World Countries</a></div>
+   </div>
+   <div class="insights">
+    <div class="totals">
+     <div><span data-en="Entries">参加件数</span><strong id="entries">—</strong></div>
+     <div><span data-en="Countries & regions">国・地域</span><strong id="regions">—</strong></div>
+    </div>
+    <div id="region-rank">
+     <h3 data-en="By country or region">国・地域別の参加件数</h3>
+     <div id="region-list"></div>
+    </div>
+    <p id="empty-map"></p>
+   </div>
+  </div>
+  <div class="map-tail">
+   <p data-en="Each test added to the map counts once. The map refreshes every 10 seconds while in view.">検証後に地図に追加された件数を集計。地図の表示中は10秒ごとに更新します。</p>
+   <a class="btn primary" href="#challenge"><svg class="i"><use href="#scan"/></svg><span data-en="Take the challenge">チャレンジに参加する</span></a>
+  </div>
+ </div>
+</section>
+<section id="about" class="wrap block paired">
+ <div class="about-img"><img src="reserved.webp" width="1200" height="800" alt="" loading="lazy"></div>
+ <div><div class="eyebrow line">THE EXPERIMENT</div>
+  <h2 data-en="Finding a booking page is just the start.">「予約はこちら」<br>その先に、AIは進める？</h2>
+  <p data-en="Ask your AI to check a time for two. Can it find the booking page? Can it show an available slot with a source, or does it hand the rest back to you?">たとえば「来週、夜7時に2名で」と頼んだら。AIは予約ページを案内するだけでしょうか。それとも、空き状況を根拠と一緒に示せるでしょうか。</p>
+  <p data-en="In this public experiment from ABIS, you compare what your AI can verify from your site. Stop before holding a slot or making a reservation.">ABISの公開実証実験では、あなたのサイトを使って、AIが確認できた範囲を比べます。空き状況の確認までで止め、仮押さえや予約確定は行いません。</p>
+ </div>
+</section>
+<section id="challenge" class="challenge">
+ <div class="wrap block work">
+ <div class="work-intro"><div class="eyebrow line">JOIN THE CHALLENGE</div>
+ <h2 data-en="Try your own site.">あなたのサイトで<br>試してみよう。</h2>
+ <ol id="steps">
+  <li aria-current="step" data-en="Set details">条件を入力</li>
+  <li data-en="Test with AI">AIで検証</li>
+  <li data-en="Share result">結果をシェア</li>
+ </ol>
+ </div>
+ <div id="panel" class="panel" tabindex="-1">
+ <form id="conditions" novalidate>
+  <h3 data-en="Which site will you test?">どのサイトで試しますか？</h3>
+  <p class="explain" data-en="Use a public site you manage or have permission to test.">ご自身が管理するサイト、または検証の許可を得たサイトの公開URLを入力してください。</p>
+  <label for="url" data-en="Website URL">サイトのURL</label>
+  <input id="url" type="url" placeholder="https://example.com" autocomplete="url" autocorrect="off" autocapitalize="none" maxlength="512" required>
+  <div class="conditions-grid">
+   <div><label for="date" data-en="Date">希望日</label><input id="date" type="date" required></div>
+   <div><label for="time" data-en="Local time">現地時刻</label><input id="time" type="time" required value="19:00"></div>
+   <div><label for="party" data-en="Guests">人数</label><select id="party"></select></div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <button class="btn primary full" type="submit"><svg class="i"><use href="#scan"/></svg><span data-en="Create test prompt">検証用プロンプトを作る</span></button>
+  <div class="note"><svg class="i"><use href="#lock"/></svg><span data-en="Generated in your browser. This page does not send your URL to an AI or book anything.">このページ内で作成します。入力したURLの外部送信や予約処理は行いません。</span></div>
+ </form>
+ <div id="test" hidden>
+  <h3 data-en="Paste this into a new chat.">新しいチャットに貼り付けよう。</h3>
+  <p class="explain" data-en="Use an AI with web access in read-only mode. Do not give it personal details or approve booking or payment actions.">Webを閲覧できるAIに、読み取り専用で試してもらいます。個人情報を渡したり、予約や支払いを承認したりしないでください。</p>
+  <textarea id="prompt" aria-label="検証用プロンプト / Test prompt" readonly rows="7"></textarea>
+  <button id="copy-prompt" class="btn primary full"><svg class="i"><use href="#copy"/></svg><span data-en="Copy prompt">プロンプトをコピー</span></button>
+  <div class="ai-links" id="ai-links"></div>
+  <small data-en="Links open in a new tab. Come back here with the response.">AIは別タブで開きます。回答を確認したら、この画面に戻ってください。</small>
+  <div class="pair"><button class="plain" id="edit" data-en="Edit details">条件を変更</button><button class="btn dark" id="to-result" data-en="Record result">結果を入力する</button></div>
+ </div>
+ <div id="result" hidden>
+  <h3 data-en="How far did your AI get?">AIはどこまで進めましたか？</h3>
+  <p class="explain" data-en="Pick the furthest step you can verify from the response and its sources.">AIの回答と参照先を照らし合わせて、実際に確認できたところまでを選んでください。</p>
+  <label for="agent" data-en="AI assistant">使用したAI</label><select id="agent"></select>
+  <fieldset><legend data-en="What you could verify">確認できたこと</legend><div id="choices"></div></fieldset>
+  <p id="compare" hidden></p>
+  <div class="map-entry">
+   <h4><svg class="i" aria-hidden="true"><use href="#globe"/></svg><span data-en="Join the world map">世界地図に参加する</span><small data-en="Optional">任意</small></h4>
+   <p data-en="Only your selected country or region counts. We send it with a random ID to prevent double counting. Your URL, booking details and AI response stay off the map.">参加する国・地域と、二重集計を防ぐためのランダムなIDだけを送ります。店舗URL、予約条件、AIの回答は送りません。</p>
+   <div id="entry-actions">
+    <select id="entry-region" aria-label="参加する国・地域 / Country or region"></select>
+    <button id="submit-entry" disabled class="btn dark"></button>
+   </div>
+   <div id="entry-notice" role="status"></div>
+   <a id="view-entry" href="#world" hidden data-en="View on the map">地図で見る</a>
+  </div>
+
+  <div class="pair"><button class="plain" id="back" data-en="See prompt">プロンプトに戻る</button><button class="btn primary" id="share-result" disabled><svg class="i"><use href="#share"/></svg><span data-en="Share result">結果をシェア</span></button></div>
+  <button class="plain restart" id="retry" data-en="Repeat with the same details">同じ条件でもう一度試す</button>
+ </div>
+ </div></div>
+</section>
+<section id="reserve-demo">
+ <div class="wrap block paired">
+  <div>
+   <div class="eyebrow line">ABIS RESERVE ADAPTER</div>
+   <h2 data-en="Can your AI<br>make a booking?">あなたのAIは、<br>予約までできる？</h2>
+   <p data-en="Try the same AI on a test site with Reserve Adapter installed. Copy the prompt, open your agent and paste it into a new chat.">今度は、Reserve Adapterを導入した検証サイトで、同じAIを試してみましょう。プロンプトをコピーし、下の一覧からAIを開いて新しい会話に貼り付けてください。</p>
+   <p data-en="Check the proposed time before approving. Look for a confirmation number in the reply. No payment or personal details are required.">候補日時を確認してから、テスト予約を承認してください。AIの返答に予約番号が届くかが見どころです。支払いや個人情報の入力は不要です。</p>
+   <p id="challenge-hold" hidden data-en="The live AI reservation challenge opens after Reserve Adapter is released. This section stays in a ready state until then.">予約チャレンジは準備中です。Reserve Adapter公開後に開放します。</p>
+   <a id="test-site" href="#" target="_blank" rel="noopener noreferrer" hidden data-en="Visit the test site ↗">検証サイトを見る ↗</a>
+  </div>
+  <div class="test-card">
+   <div class="eyebrow">TEST BOOKING &nbsp; / &nbsp; JST</div>
+   <textarea id="test-prompt" aria-label="テスト予約用プロンプト / Test booking prompt" rows="8" readonly></textarea>
+   <button class="btn primary" id="test-copy"><svg class="i"><use href="#copy"/></svg><span data-en="Copy booking prompt">予約プロンプトをコピー</span></button>
+   <div class="ai-links" id="test-agents"></div>
+   <small data-en="Test only. Availability depends on the site and your agent’s capabilities.">テスト専用です。検証サイトの稼働状況やAIの機能によっては予約できません。</small>
+  </div>
+ </div>
+</section>
+<section id="abis" class="wrap block paired product">
+ <div><div class="eyebrow line">ABIS FOR WORDPRESS</div><h2 data-en="What changes when your site speaks to AI?">AIに伝わるサイトに<br>変えたら、どうなる？</h2></div>
+ <div><p data-en="ABIS Foundation is a free WordPress plugin that makes your business details and services readable by AI. It doesn't process bookings.">無料のWordPressプラグイン「ABIS Foundation」で、店舗情報やサービスをAIが読み取れる形で公開できます。Foundation単体では予約を処理しません。</p>
+ <p data-en="Reserve Adapter will add booking support. When it launches, repeat the experiment with the same AI and time slot to see what changes.">予約機能を追加する「Reserve Adapter」は公開予定です。公開後は、導入前と同じAI、同じ日時で試して、回答の違いを比べてみてください。</p>
+ <a class="btn white" data-abis="/download" href="https://abis.coaretail.com/ja/download" target="_blank" rel="noopener noreferrer" data-en="Get ABIS Foundation">Foundationを無料で入手</a>
+ </div>
+</section>
+<section id="faq" class="wrap block paired faq">
+ <div><div class="eyebrow line">FAQ</div><h2 data-en="Questions">よくある質問</h2></div>
+ <div>
+ <details><summary data-en="Do I need WordPress or ABIS to join?">WordPressやABISを使っていなくても参加できますか？</summary><p data-en="You can join with any public website you have permission to test. You don't need to install anything. Your chosen AI may require an account or a paid plan for web access.">許可のある公開サイトなら、どのCMSでも参加できます。プラグインの導入は不要です。利用するAIによっては、Web閲覧にアカウントや有料プランが必要です。</p></details>
+ <details><summary data-en="Will this place a real booking?">実際に予約が入ることはありますか？</summary><p data-en="This page only prepares text. The prompt prohibits bookings, holds, payments and form submissions. Use a test site where possible, and stop if the external AI asks for any authorization.">このページは検証用の文章だけを作ります。プロンプトでは仮押さえ、予約、決済、フォーム送信を禁止しています。可能ならテスト環境を使い、外部AIが操作の承認を求めてきたら中止してください。</p></details>
+ <details><summary data-en="How do I check whether the answer is reliable?">AIの回答はどう判断すればいいですか？</summary><p data-en="Check the date, time and party size against the linked booking source. Opening hours alone do not prove availability. A result of “fully booked” also counts if it's supported by the source.">回答にある参照先を開き、希望日時と人数が合うか確認します。営業時間だけでは空きの根拠になりません。希望枠の「満席」も、根拠があれば空き状況を確認できた結果に含めます。</p></details>
+ <details><summary data-en="Does a failed test mean my site is incompatible?">途中で止まったら、AI非対応ということですか？</summary><p data-en="No. Access restrictions, the AI's browsing tools and changing availability can affect results. Try a new chat with the same conditions, or compare assistants.">この結果だけでは判断できません。AIの閲覧機能やサイトのアクセス制限、空き状況の変化でも結果は変わります。同じ条件で新しいチャットを開くか、別のAIでも試してください。</p></details>
+ <details><summary data-en="How does the world map count entries?">世界地図は何を数えていますか？</summary><p data-en="After testing, choose your country or region and add one entry. This is a voluntary count of submitted tests, not unique people or confirmed bookings. A new test can count again. We only store a country code and a hash of a random ID to prevent duplicate submissions. Pins are approximate region markers. Sample data is kept separate.">検証結果を選んでから、任意で国・地域を選んで追加した回数です。再検証も別の1件として参加できます。参加者の実人数や予約成立数は集計していません。地図用に保存するのは国・地域コードと、二重集計を防ぐランダムなIDのハッシュ値です。光の位置は各国・地域の代表点です。表示例は実際の集計には含みません。</p></details>
+ <details><summary data-en="What information gets shared?">シェアすると何が公開されますか？</summary><p data-en="Your post draft contains the AI name, your selected result, the hashtag and the challenge link. Your site and test details stay out of the post. Pasting a prompt into an AI sends the details to that service.">シェア文には、AI名、選んだ結果、ハッシュタグ、実験ページのリンクだけが入ります。入力したURLや日時は含まれません。プロンプトを外部AIに貼り付けると、そのサービスには検証条件が渡ります。</p></details>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot">
+ <a class="brand" href="#top"><img src="abis.png" alt="" width="34" height="34">ABIS</a>
+ <a data-abis="" href="https://abis.coaretail.com/ja" target="_blank" rel="noopener noreferrer" data-en="About ABIS">ABIS公式サイト</a>
+ <button id="foot-share">#TryABIS</button>
+ <span>© CoaRetail G.K.</span>
+</div></footer>
+<dialog id="demo" aria-labelledby="demo-h">
+ <button class="close" aria-label="閉じる / Close" data-close><svg class="i"><use href="#close"/></svg></button>
+ <div class="demo-scene">
+ <div class="eyebrow line">CHALLENGE DEMO</div>
+ <h2 id="demo-h" data-en="A test at a fictional restaurant">架空のお店での検証例</h2>
+ <div class="example">
+ <div class="bubble me" data-en="Check restaurant.example for two at 7 pm this Friday. Don't book.">restaurant.example で、今週金曜の19時に2名で入れますか？ 予約はしないでください。</div>
+ <div class="bubble bot" data-en="I found the reservation calendar. Checking the requested time for two…">予約カレンダーが見つかりました。金曜19時、2名の枠を確認します。</div>
+ <div class="bubble bot" data-en="The calendar shows a table for two at 7 pm. No booking or hold was made.">予約カレンダーに、金曜19時は2名で空席ありと表示されています。仮押さえや予約はしていません。</div>
+ </div>
+ <div class="playback"><button class="plain" id="pause"></button><progress id="elapsed" max="12000" value="0"></progress><span>0:12</span></div>
+ </div>
+ <div class="demo-bottom"><span data-en="Illustration only. Results depend on your AI and site.">説明用のデモです。結果はサイトやAIで異なります。</span><a class="btn primary" href="#challenge" data-close data-en="Try it">試してみる</a></div>
+</dialog>
+<dialog id="sharing" aria-labelledby="share-h">
+ <button class="close" aria-label="閉じる / Close" data-close><svg class="i"><use href="#close"/></svg></button>
+ <div class="eyebrow line">#TryABIS</div><h3 id="share-h"></h3>
+ <img id="card" alt="シェア用画像 / Share image" hidden width="1200" height="630"><textarea id="share-text" rows="5" readonly aria-label="投稿文 / Share text"></textarea>
+ <div class="share-opts"><button id="copy-share" class="btn primary"><svg class="i"><use href="#copy"/></svg><span data-en="Copy text">投稿文をコピー</span></button><a id="share-x" class="btn outline" target="_blank" rel="noopener noreferrer" data-en="Share on X">Xでシェア</a></div>
+ <a class="plain" id="save-image" download="TryABIS.png" data-en="Save result as image">結果を画像で保存</a>
+ <button class="plain" id="native-share" data-en="More sharing options">その他の方法で共有</button>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>
