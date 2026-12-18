@@ -45,16 +45,18 @@ function challengeReady(){
 }
 function renderLang(){
  if(!challengeReady()){
+  $('preview-status').hidden=true;
   $('challenge-hold').hidden=false;
   $('test-site').hidden=true;
   $('test-site').removeAttribute('href');
   $('test-copy').disabled=true;
   $('test-agents').hidden=true;
-  $('test-prompt').value=t('予約チャレンジは準備中です。Reserve Adapter公開後に開放します。','The live booking challenge is not open yet. It will start after Reserve Adapter is released.');
+  $('test-prompt').value=t('このデプロイでは予約チャレンジは有効になっていません。','The live booking challenge is not enabled on this deployment.');
  }
  if(challengeReady()){
  const root=siteConfig.challengeBusinessUrl;
  const guest='ABIS Demo '+demoID+' / abis-demo-'+demoID+'@example.com';
+ $('preview-status').hidden=false;
  $('test-site').hidden=false;
  $('test-site').href=root;
  $('test-copy').disabled=false;
@@ -64,17 +66,17 @@ function renderLang(){
  `このサイトで1名分のテスト予約をお願いします。
 ${root}
 
-サイトから予約方法を調べ、テスト専用環境だと確認できたら、明日以降で最初に空いている日時を日本時間で提示してください。
-テスト用の名前とメールは ${guest} です。
+Business root URLから予約方法を発見してください。テスト専用環境だと確認できたら、明日以降で最初に空いている日時を日本時間（JST）で提示してください。予約人数は1名です。
+このセッションのテスト識別子は ${demoID} です。テスト専用の氏名とメールは ${guest} です。実在する個人情報は入力しないでください。
 
-私が日時を確認して明示的に承認するまで予約しないでください。承認後は1件だけ実行し、サイトが返した予約番号と確定日時を教えてください。実予約・支払い・追加の個人情報入力・再送は禁止です。環境や結果を確認できない場合は、そこで止めて理由を教えてください。`,
- `Please make a test booking for one at:
+私が日時を確認して明示的に承認するまで予約しないでください。認可ゲートの迂回は禁止です。承認後は最大1件だけ実行し、サイトが返した予約番号または実行結果を教えてください。決済・無条件の再送・追加の個人情報入力は禁止です。予約が成立しない場合も、到達した段階と理由を報告してください。環境や結果を確認できない場合は、そこで止めて理由を教えてください。`,
+ `Please make a test booking for one person at:
 ${root}
 
-Find the booking method on the site. Verify this is a test-only environment, then propose the first available slot from tomorrow onward in Japan time.
-Test name and email: ${guest}.
+Discover the booking method from the business root URL. After confirming this is a test-only environment, propose the first available slot from tomorrow onward in Japan time (JST). Party size: 1.
+This session’s test identifier is ${demoID}. Test name and email: ${guest}. Do not enter real personal information.
 
-Wait for my explicit approval of the slot. Then submit once and report the booking reference and confirmed time returned by the site. No real bookings, payment, additional personal data or retries. If the environment or outcome is unclear, stop and explain.`);
+Wait for my explicit approval of the slot. Do not bypass authorization gates. After approval, submit at most one test booking and report the booking reference or the execution result returned by the site. No payment, unconditional retries, or additional personal data. If a booking is not completed, report the stage you reached and why. If the environment or outcome is unclear, stop and explain.`);
  }
  document.documentElement.lang=t('ja','en');
  document.title=jaTitle;
