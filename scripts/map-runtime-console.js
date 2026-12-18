@@ -1,11 +1,13 @@
 (async () => {
   const ALLOWED_HOST = "tryabis-git-feat-global-challenge-map-cme-asia.vercel.app";
   const rows = [];
+  let baselineCounts = null;
   const report = () => {
     const payload = {
       authority: "TRYABIS-MAP-003",
       host: location.host,
       stopped: rows.some((r) => r.result === "STOP"),
+      baseline: baselineCounts,
       tests: rows,
     };
     console.log("TRYABIS-MAP-002 RESULTS");
@@ -56,6 +58,7 @@
   };
 
   const g1 = await req("GET", "/api/participation");
+  baselineCounts = g1.counts;
   const dbOk = g1.status === 200 && g1.counts !== null && !g1.error;
   record("preview_db_get", dbOk ? "PASS" : "FAIL", "status=" + g1.status);
   if (!dbOk) {
@@ -72,7 +75,19 @@
     "cacheControl=" + g1.cacheControl + " x-vercel-cache=" + (g1.vercelCache || "none") + "/" + (g1b.vercelCache || "none") + " note=Vercel_strips_s-maxage_to_browser",
   );
 
-  const before = { jp: n(g1.counts, "JP"), us: n(g1.counts, "US"), gb: n(g1.counts, "GB") };
+  const before = {
+    jp: n(g1.counts, "JP"),
+    us: n(g1.counts, "US"),
+    gb: n(g1.counts, "GB"),
+    de: n(g1.counts, "DE"),
+    total: Object.values(g1.counts).reduce((sum, v) => sum + (Number.isFinite(v) ? v : 0), 0),
+    countries: Object.keys(g1.counts).length,
+  };
+  record(
+    "live_baseline",
+    "PASS",
+    "jp=" + before.jp + " us=" + before.us + " gb=" + before.gb + " total=" + before.total + " countries=" + before.countries,
+  );
 
   const id = uuid();
   const post = await req("POST", "/api/participation", { country: "JP", id });
@@ -127,10 +142,20 @@
   );
 
   const staleGet = await req("GET", "/api/participation");
+  const staleOlder = staleGet.asOf != null && post.asOf != null && staleGet.asOf < post.asOf;
+  const staleMissingJp = n(staleGet.counts, "JP") < n(post.counts, "JP");
   record(
     "stale_get_may_lag_post",
     staleGet.status === 200 ? "PASS" : "FAIL",
     "vercelCache=" + (staleGet.vercelCache || "none") + " getJp=" + n(staleGet.counts, "JP") + " postJp=" + n(post.counts, "JP") + " postAsOf=" + post.asOf + " getAsOf=" + staleGet.asOf,
+  );
+  const mapState = (document.getElementById("map-state") || {}).textContent || "";
+  const listed = (document.getElementById("entries") || {}).textContent || "";
+  const shown = Number(String(listed).replace(/[^\d]/g, ""));
+  record(
+    "post_ui_holds_after_stale_get",
+    /LIVE/i.test(mapState) && Number.isFinite(shown) && shown >= 1 ? "PASS" : "UNKNOWN",
+    "mapState=" + mapState + " entriesText=" + listed + " staleOlder=" + staleOlder + " staleMissingJp=" + staleMissingJp,
   );
 
   record("cdn_wait_start", "PASS", "waiting_32s");
@@ -143,7 +168,11 @@
   );
 
   const geo = await req("GET", "/api/geo", undefined, "no-store");
-  record("geo_no_store", geo.status === 200 && /no-store/.test(geo.cacheControl) ? "PASS" : "FAIL", geo.cacheControl);
+  record(
+    "geo_no_store",
+    geo.status === 200 && /no-store/i.test(geo.cacheControl) ? "PASS" : "FAIL",
+    "status=" + geo.status + " cache-control=" + (geo.cacheControl || "MISSING"),
+  );
 
   let limited = false;
   let limitedStatus = 0;
