@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 const APPROVED = "https://abis-reserve-e2e-rc21-20261209.instawp.site";
 
 function originKey(href) {
@@ -40,5 +44,23 @@ for (const [enabled, url, expect] of cases) {
     console.log("PASS", enabled, url);
   }
 }
+const siteJs = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/site.js"), "utf8");
+const promptChecks = [
+  ["JA consumer open", "この事業者で予約をお願いします。"],
+  ["EN consumer open", "I'd like to make a reservation with this business."],
+  ["root interpolation", "${root}"],
+  ["demoID name", "ABIS Demo ${demoID}"],
+  ["no gate in prompt", () => !siteJs.includes("認可ゲート")],
+];
+for (const [name, check] of promptChecks) {
+  const ok = typeof check === "function" ? check() : siteJs.includes(check);
+  if (!ok) {
+    console.error("FAIL prompt", name);
+    failed += 1;
+  } else {
+    console.log("PASS prompt", name);
+  }
+}
+
 if (failed) process.exit(1);
 console.log("challenge-url-gate PASS");

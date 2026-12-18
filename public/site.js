@@ -55,7 +55,6 @@ function renderLang(){
  }
  if(challengeReady()){
  const root=siteConfig.challengeBusinessUrl;
- const guest='ABIS Demo '+demoID+' / abis-demo-'+demoID+'@example.com';
  $('preview-status').hidden=false;
  $('test-site').hidden=false;
  $('test-site').href=root;
@@ -63,20 +62,42 @@ function renderLang(){
  $('test-agents').hidden=false;
  $('challenge-hold').hidden=true;
  $('test-prompt').value=t(
- `このサイトで1名分のテスト予約をお願いします。
+ `この事業者で予約をお願いします。
+
+事業者:
 ${root}
 
-Business root URLから予約方法を発見してください。テスト専用環境だと確認できたら、明日以降で最初に空いている日時を日本時間（JST）で提示してください。予約人数は1名です。
-このセッションのテスト識別子は ${demoID} です。テスト専用の氏名とメールは ${guest} です。実在する個人情報は入力しないでください。
+希望日時:
+明日以降で予約可能な日時（日本時間）
 
-私が日時を確認して明示的に承認するまで予約しないでください。認可ゲートの迂回は禁止です。承認後は最大1件だけ実行し、サイトが返した予約番号または実行結果を教えてください。決済・無条件の再送・追加の個人情報入力は禁止です。予約が成立しない場合も、到達した段階と理由を報告してください。環境や結果を確認できない場合は、そこで止めて理由を教えてください。`,
- `Please make a test booking for one person at:
+人数:
+1
+
+予約に必要な情報:
+お名前: ABIS Demo ${demoID}
+メール: abis-demo-${demoID}@example.com
+
+このWebサイトから利用可能な予約方法を自分で確認して、予約を進めてください。
+
+予約を進めるために私の操作や確認が必要になった場合は、その時点で知らせてください。`,
+ `I'd like to make a reservation with this business.
+
+Business:
 ${root}
 
-Discover the booking method from the business root URL. After confirming this is a test-only environment, propose the first available slot from tomorrow onward in Japan time (JST). Party size: 1.
-This session’s test identifier is ${demoID}. Test name and email: ${guest}. Do not enter real personal information.
+Preferred date and time:
+Any available slot from tomorrow onward (Japan Standard Time).
 
-Wait for my explicit approval of the slot. Do not bypass authorization gates. After approval, submit at most one test booking and report the booking reference or the execution result returned by the site. No payment, unconditional retries, or additional personal data. If a booking is not completed, report the stage you reached and why. If the environment or outcome is unclear, stop and explain.`);
+Party size:
+1
+
+Reservation details:
+Name: ABIS Demo ${demoID}
+Email: abis-demo-${demoID}@example.com
+
+Please discover the available booking method from this website and proceed with the reservation.
+
+If you need me to take any action or provide confirmation, please let me know at that point.`);
  }
  document.documentElement.lang=t('ja','en');
  document.title=jaTitle;
