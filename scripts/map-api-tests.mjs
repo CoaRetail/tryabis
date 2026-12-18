@@ -89,6 +89,21 @@ async function main() {
   );
   record("GET after POST still 200", after.status === 200, `status=${after.status}`);
 
+  const g2 = await req("GET", "/api/participation");
+  console.log(
+    `INFO   CDN second GET cache-control=${g2.headers.get("cache-control")} x-vercel-cache=${g2.headers.get("x-vercel-cache")}`,
+  );
+
+  let limited = false;
+  for (let i = 0; i < 16; i++) {
+    const r = await req("POST", "/api/participation", { country: "GB", id: uuid() });
+    if (r.status === 429) {
+      limited = true;
+      break;
+    }
+  }
+  record("rate limit 429", limited, limited ? "got 429" : "no 429 in 16 posts");
+
   const failed = results.filter((r) => r.result === "FAIL");
   process.exit(failed.length ? 1 : 0);
 }
