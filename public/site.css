@@ -321,8 +321,6 @@ progress{flex:1;min-width:0;height:7px;accent-color:var(--red)}
 
 #reserve-demo{background:linear-gradient(90deg,#090909de,#090909bd),url(reserved.webp) center/cover;border-bottom:1px solid #333;color:white}
 #reserve-demo p{color:#ddd;font-size:1rem}
-.preview-status{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin:10px 0 0;font-size:.92rem;letter-spacing:.04em}
-.preview-kicker{display:inline-block;padding:.18em .55em;border:1px solid #c9a227;color:#e8d48b;border-radius:999px;font-size:.72rem;letter-spacing:.12em}
 #test-site{display:inline-block;margin-top:24px;border-bottom:1px solid currentColor}
 #challenge-hold{margin-top:24px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;color:var(--muted);max-width:42rem}
 .test-card{min-width:0;background:#fff;color:#171717;padding:clamp(18px,2.4vw,36px);border-radius:18px}

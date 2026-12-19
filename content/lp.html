@@ -195,11 +195,10 @@
  <div class="wrap block paired">
   <div>
    <div class="eyebrow line">ABIS RESERVE ADAPTER</div>
-   <p id="preview-status" class="preview-status" hidden><span class="preview-kicker">PUBLIC PREVIEW</span><span data-en="PUBLIC PREVIEW">先行体験公開中</span></p>
-   <h2 data-en="Can your AI<br>actually make a reservation?">あなたのAIは、<br>予約までできる？</h2>
-   <p data-en="This challenge currently uses a temporary test environment. Booking completion may vary depending on your AI assistant and the availability of the test environment. No real-world booking or payment is involved.">現在、暫定テスト環境を使用しています。AIの機能や検証環境の稼働状況によって、予約を完了できない場合があります。実際の店舗予約や支払いは発生しません。</p>
-   <p data-en="Copy the prompt, open your agent, and paste it into a new chat. This is a test-only session. Confirm in the chat before any booking. At most one test booking. No real-world reservation or payment.">プロンプトをコピーし、下の一覧からAIを開いて新しい会話に貼り付けてください。テスト専用です。予約を進める前にチャット上で内容を確認してください。テスト予約は最大1件です。実際の店舗予約や支払いは行いません。</p>
-   <p id="challenge-hold" hidden data-en="The live AI reservation challenge is not enabled on this deployment.">このデプロイでは予約チャレンジは有効になっていません。</p>
+   <h2 data-en="Can your AI<br>make a booking?">あなたのAIは、<br>予約までできる？</h2>
+   <p data-en="Try the same AI on a test site with Reserve Adapter installed. Copy the prompt, open your agent and paste it into a new chat.">今度は、Reserve Adapterを導入した検証サイトで、同じAIを試してみましょう。プロンプトをコピーし、下の一覧からAIを開いて新しい会話に貼り付けてください。</p>
+   <p data-en="Check the proposed time before approving. Look for a confirmation number in the reply. No payment or personal details are required.">候補日時を確認してから、テスト予約を承認してください。AIの返答に予約番号が届くかが見どころです。支払いや個人情報の入力は不要です。</p>
+   <p id="challenge-hold" hidden data-en="A live booking destination is not connected on this deployment. The prompt below is for display only.">このデプロイでは予約施設は未接続です。下のプロンプトは表示確認用です。</p>
    <a id="test-site" href="#" target="_blank" rel="noopener noreferrer" hidden data-en="Visit the test site ↗">検証サイトを見る ↗</a>
   </div>
   <div class="test-card">
@@ -207,7 +206,7 @@
    <textarea id="test-prompt" aria-label="テスト予約用プロンプト / Test booking prompt" rows="8" readonly></textarea>
    <button class="btn primary" id="test-copy"><svg class="i"><use href="#copy"/></svg><span data-en="Copy booking prompt">予約プロンプトをコピー</span></button>
    <div class="ai-links" id="test-agents"></div>
-   <small data-en="Test only. Human confirmation is required before any booking. At most one test booking. No real-world reservation or payment. Authorization remains on the Reserve Adapter.">テスト専用です。予約前にあなたの確認が必要です。テスト予約は最大1件です。実際の店舗予約や支払いは行いません。認可はReserve Adapter側で制御されます。</small>
+   <small data-en="Test only. Availability depends on the site and your agent’s capabilities.">テスト専用です。検証サイトの稼働状況やAIの機能によっては予約できません。</small>
   </div>
  </div>
 </section>
