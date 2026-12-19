@@ -45,12 +45,14 @@ for (const [enabled, url, expect] of cases) {
   }
 }
 const siteJs = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/site.js"), "utf8");
+const lpHtml = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../content/lp.html"), "utf8");
 const promptChecks = [
-  ["JA consumer open", "この事業者で予約をお願いします。"],
-  ["EN consumer open", "I'd like to make a reservation with this business."],
+  ["JA v8 open", "このサイトで1名分のテスト予約をお願いします。"],
+  ["EN v8 open", "Please make a test booking for one at:"],
   ["root interpolation", "${root}"],
-  ["demoID name", "ABIS Demo ${demoID}"],
-  ["no gate in prompt", () => !siteJs.includes("認可ゲート")],
+  ["demoID name", "ABIS Demo "],
+  ["no RC21 in HTML", () => !lpHtml.includes("instawp.site")],
+  ["no RC21 in JS", () => !siteJs.includes("instawp.site")],
 ];
 for (const [name, check] of promptChecks) {
   const ok = typeof check === "function" ? check() : siteJs.includes(check);
