@@ -37,6 +37,10 @@ Preview hosts (`*.vercel.app`) stay `noindex` even if `PUBLIC_INDEXING=true`.
 
 Do not copy CNAME values from this document. Use the records Vercel shows for this project after the domain is added. Do not change records for other `coaretail.com` hosts.
 
+## Map database go-live (after merge approval)
+
+See `docs/MAP-004-RELEASE-GATE.md`. Production `DATABASE_URL` must be the Neon production branch, empty of Preview rows. Do not apply that change in this PR by itself.
+
 ## States
 
 - SITE_DEPLOYED: site is on the production domain

@@ -2,6 +2,10 @@ import postgres from "postgres";
 
 let client: ReturnType<typeof postgres> | null = null;
 
+export function databaseConfigured(): boolean {
+  return Boolean(process.env.DATABASE_URL?.trim());
+}
+
 export function getSql() {
   const url = process.env.DATABASE_URL?.trim();
   if (!url) return null;
@@ -30,6 +34,13 @@ export async function ensureSchema() {
     CREATE TABLE IF NOT EXISTS map_totals (
       country TEXT PRIMARY KEY NOT NULL,
       n INTEGER NOT NULL CHECK (n >= 1)
+    )
+  `;
+  await sql`
+    CREATE TABLE IF NOT EXISTS map_rate (
+      bucket TEXT PRIMARY KEY NOT NULL,
+      n INTEGER NOT NULL CHECK (n >= 1),
+      window_start TIMESTAMPTZ NOT NULL
     )
   `;
   return true;
