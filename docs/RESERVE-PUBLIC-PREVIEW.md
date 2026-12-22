@@ -31,7 +31,7 @@ If Preview still shows the former RC21 InstaWP host, update environment variable
    - `CHALLENGE_BUSINESS_URL=https://reference-business.abis.coaretail.com/`
 3. Remove or overwrite any Preview value still set to `https://abis-reserve-e2e-rc21-20261209.instawp.site/`.
 4. Redeploy the Preview deployment for this branch. Do not merge to `main` until Human publication approval.
-5. Production stays `CHALLENGE_ENABLED=false` until Human confirms evidence isolation and execution authorization.
+5. Production stays `CHALLENGE_ENABLED=false` until HD-RES-207: JA/EN Demo Terms are published with full legal body (HTTP 200 is not enough) and Human confirmation of evidence isolation and execution authorization.
 
 ## Isolation
 

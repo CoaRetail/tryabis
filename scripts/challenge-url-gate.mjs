@@ -65,6 +65,7 @@ const promptChecks = [
   ["no API teach", () => !/discovery endpoint|\/\.well-known\/abis|wp-json\/abis/i.test(siteJs)],
   ["no RC21 in HTML", () => !lpHtml.includes("instawp.site")],
   ["no RC21 in JS", () => !siteJs.includes("instawp.site")],
+  ["demo terms link", () => lpHtml.includes("https://abis.coaretail.com/ja/demo-terms") && lpHtml.includes('data-abis="/demo-terms"')],
 ];
 for (const [name, check] of promptChecks) {
   const ok = typeof check === "function" ? check() : siteJs.includes(check);
