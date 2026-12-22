@@ -54,7 +54,8 @@ const promptChecks = [
       block.includes("['Claude','claude','https://claude.ai/new']") &&
       block.includes("['Gemini','gemini','https://gemini.google.com/app']") &&
       block.includes("['Grok','grok','https://grok.com/']") &&
-      block.includes("['Muse','muse','https://cursor.com/']") &&
+      block.includes("['Muse','muse','https://muse.ai/']") &&
+      !siteJs.includes("https://cursor.com/") &&
       block.indexOf("ChatGPT") < block.indexOf("Claude") &&
       block.indexOf("Claude") < block.indexOf("Gemini") &&
       block.indexOf("Gemini") < block.indexOf("Grok") &&

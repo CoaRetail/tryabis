@@ -6,7 +6,7 @@ const agents=[
  ['Claude','claude','https://claude.ai/new'],
  ['Gemini','gemini','https://gemini.google.com/app'],
  ['Grok','grok','https://grok.com/'],
- ['Muse','muse','https://cursor.com/']
+ ['Muse','muse','https://muse.ai/']
 ];
 const demoPhone='090-0000-0000';
 const outcomes=[
