@@ -10,15 +10,16 @@ Current temporary origin (exact InstaWP exception only):
 
 Other InstaWP hosts remain blocked. `.local` remains blocked.
 
-## Planned migration (do not execute now)
+## Planned production values (do not enable in this change)
 
-After Starter ZIP completion and a separate Human Authority:
+Authority TRYABIS-RESERVE-PRODUCTION-002: LP copy and consumer prompt are production-demo ready. Production remains `CHALLENGE_ENABLED=false` until a separate Human publication approval covering demo safety, execution authorization, evidence isolation, and closed payment paths.
 
-- Target: `https://reference-business.abis.coaretail.com/`
-- Method: change `CHALLENGE_BUSINESS_URL` on Vercel and redeploy
-- No new WordPress, hosting, or domain
-- Do not install Starter or edit Reference Business until that Authority
-- That host is not InstaWP, so no allowlist code change is required for the switch
+Intended values after that approval:
+
+- `CHALLENGE_ENABLED=true`
+- `CHALLENGE_BUSINESS_URL=https://reference-business.abis.coaretail.com/`
+
+That host is not InstaWP, so no InstaWP allowlist change is required. Do not treat public participant bookings as official development evidence. Do not claim four-agent proof on the same Starter version until development-lead evidence is confirmed.
 
 ## URL switch procedure
 

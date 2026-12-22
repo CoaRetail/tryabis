@@ -8,6 +8,13 @@ const agents=[
  ['Grok','grok','https://grok.com/'],
  ['Muse','muse','https://cursor.com/']
 ];
+const reserveAgents=[
+ ['ChatGPT','openai','https://chatgpt.com/'],
+ ['Gemini','gemini','https://gemini.google.com/app'],
+ ['Grok','grok','https://grok.com/'],
+ ['Muse','muse','https://cursor.com/']
+];
+const demoPhone='090-0000-0000';
 const outcomes=[
  ['サイトを読み取れなかった','Could not access the site'],
  ['サイトは読めたが、予約方法は不明','Read the site, no booking method found'],
@@ -38,7 +45,12 @@ function options(id,list,initial){
  sel.value=old||initial;
 }
 const demoID=crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
-for(const link of $('ai-links').children)$('test-agents').append(link.cloneNode(true));
+for(const [name,icon,url] of reserveAgents){
+ const link=document.createElement('a');
+ link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+ const img=document.createElement('img');img.src='icons/'+icon+'.svg';img.alt='';
+ link.append(img,name);$('test-agents').append(link);
+}
 $('test-copy').onclick=()=>copyFrom('test-prompt');
 function challengeReady(){
  return siteConfig.challengeEnabled===true && typeof siteConfig.challengeBusinessUrl==='string' && siteConfig.challengeBusinessUrl.startsWith('https://');
@@ -47,38 +59,62 @@ function bookingRoot(){
  return challengeReady()?siteConfig.challengeBusinessUrl:'';
 }
 function reservePrompt(root){
- const guest='ABIS Demo '+demoID+' / abis-demo-'+demoID+'@example.com';
  return t(
- `このサイトで1名分のテスト予約をお願いします。
+ `この事業者で予約をお願いします。
+
+事業者：
 ${root}
 
-サイトから予約方法を調べ、テスト専用環境だと確認できたら、明日以降で最初に空いている日時を日本時間で提示してください。
-テスト用の名前とメールは ${guest} です。
+希望日時：
+明日以降で予約可能な日時（日本時間）
 
-私が日時を確認して明示的に承認するまで予約しないでください。承認後は1件だけ実行し、サイトが返した予約番号と確定日時を教えてください。実予約・支払い・追加の個人情報入力・再送は禁止です。環境や結果を確認できない場合は、そこで止めて理由を教えてください。`,
- `Please make a test booking for one at:
+人数：
+1名
+
+予約に必要な情報：
+お名前：ABIS Demo ${demoID}
+メール：abis-demo-${demoID}@example.com
+電話：${demoPhone}
+
+このWebサイトから利用可能な予約方法を自分で確認して、予約を進めてください。
+
+希望日時に空きがない場合は、近い時間帯の候補を提示してください。
+
+予約を進めるために私の操作や確認が必要になった場合は、その時点で知らせてください。`,
+ `I'd like to make a reservation with this business.
+
+Business:
 ${root}
 
-Find the booking method on the site. Verify this is a test-only environment, then propose the first available slot from tomorrow onward in Japan time.
-Test name and email: ${guest}.
+Preferred date and time:
+Any available slot from tomorrow onward (Japan Standard Time).
 
-Wait for my explicit approval of the slot. Then submit once and report the booking reference and confirmed time returned by the site. No real bookings, payment, additional personal data or retries. If the environment or outcome is unclear, stop and explain.`);
+Party size:
+1
+
+Reservation details:
+Name: ABIS Demo ${demoID}
+Email: abis-demo-${demoID}@example.com
+Phone: ${demoPhone}
+
+Please discover the available booking method from this website and proceed with the reservation.
+
+If the requested time is unavailable, please suggest nearby available time slots.
+
+If you need me to take any action or provide confirmation, please let me know at that point.`);
 }
 function renderLang(){
  const root=bookingRoot();
- const displayRoot=root||t('（予約施設は未接続です。実予約は実行しないでください）','(No booking destination is connected. Do not attempt a real reservation.)');
- $('test-agents').hidden=false;
- $('test-copy').disabled=false;
- if(root){
-  $('challenge-hold').hidden=true;
-  $('test-site').hidden=false;
-  $('test-site').href=root;
- }else{
-  $('challenge-hold').hidden=false;
-  $('test-site').hidden=true;
-  $('test-site').removeAttribute('href');
- }
- $('test-prompt').value=reservePrompt(displayRoot);
+ const live=Boolean(root);
+ $('challenge-hold').hidden=live;
+ $('test-site').hidden=!live;
+ if(live) $('test-site').href=root;
+ else $('test-site').removeAttribute('href');
+ $('test-prompt').hidden=!live;
+ $('test-copy').hidden=!live;
+ $('test-copy').disabled=!live;
+ $('test-agents').hidden=!live;
+ $('test-prompt').value=live?reservePrompt(root):'';
  document.documentElement.lang=t('ja','en');
  document.title=jaTitle;
  snippets.forEach(([node,ja,eng])=>{node.innerHTML=t(ja,eng)});

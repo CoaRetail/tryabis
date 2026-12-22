@@ -194,19 +194,21 @@
 <section id="reserve-demo">
  <div class="wrap block paired">
   <div>
-   <div class="eyebrow line">ABIS RESERVE ADAPTER</div>
-   <h2 data-en="Can your AI<br>make a booking?">あなたのAIは、<br>予約までできる？</h2>
-   <p data-en="Try the same AI on a test site with Reserve Adapter installed. Copy the prompt, open your agent and paste it into a new chat.">今度は、Reserve Adapterを導入した検証サイトで、同じAIを試してみましょう。プロンプトをコピーし、下の一覧からAIを開いて新しい会話に貼り付けてください。</p>
-   <p data-en="Check the proposed time before approving. Look for a confirmation number in the reply. No payment or personal details are required.">候補日時を確認してから、テスト予約を承認してください。AIの返答に予約番号が届くかが見どころです。支払いや個人情報の入力は不要です。</p>
-   <p id="challenge-hold" hidden data-en="A live booking destination is not connected on this deployment. The prompt below is for display only.">このデプロイでは予約施設は未接続です。下のプロンプトは表示確認用です。</p>
-   <a id="test-site" href="#" target="_blank" rel="noopener noreferrer" hidden data-en="Visit the test site ↗">検証サイトを見る ↗</a>
+   <div class="eyebrow line">ABIS RESERVE ADAPTER / LIVE DEMO</div>
+   <h2 data-en="Can your AI actually make a reservation?">あなたのAIは、<br>予約までできる？</h2>
+   <p data-en="Just give your AI assistant a website URL.">WebサイトのURLを、いつものAIに渡すだけ。</p>
+   <p data-en="Experience how AI can check availability and proceed with a reservation at a demo business powered by ABIS.">ABISを導入したデモ施設で、AIが空き状況の確認から予約手続きまで進める体験をしてみましょう。</p>
+   <p data-en="Copy the reservation prompt and paste it into a new conversation with your preferred AI assistant.">予約プロンプトをコピーし、使い慣れたAIの新しいチャットに貼り付けてください。</p>
+   <p data-en="Experience AI-powered booking for yourself.">AIによる予約を、実際に体験してみましょう。</p>
+   <p id="challenge-hold" hidden data-en="The AI booking demo is coming soon.">AI予約デモは公開準備中です。</p>
+   <a id="test-site" href="#" target="_blank" rel="noopener noreferrer" hidden data-en="Visit the demo business">デモ施設のWebサイトを見る</a>
   </div>
   <div class="test-card">
-   <div class="eyebrow">TEST BOOKING &nbsp; / &nbsp; JST</div>
-   <textarea id="test-prompt" aria-label="テスト予約用プロンプト / Test booking prompt" rows="8" readonly></textarea>
-   <button class="btn primary" id="test-copy"><svg class="i"><use href="#copy"/></svg><span data-en="Copy booking prompt">予約プロンプトをコピー</span></button>
+   <div class="eyebrow">LIVE DEMO &nbsp; / &nbsp; JST</div>
+   <textarea id="test-prompt" aria-label="予約用プロンプト / Reservation prompt" rows="12" readonly></textarea>
+   <button class="btn primary" id="test-copy"><svg class="i"><use href="#copy"/></svg><span data-en="Copy reservation prompt">予約プロンプトをコピー</span></button>
    <div class="ai-links" id="test-agents"></div>
-   <small data-en="Test only. Availability depends on the site and your agent’s capabilities.">テスト専用です。検証サイトの稼働状況やAIの機能によっては予約できません。</small>
+   <small data-en="This is a dedicated demo business. No real-world appointment or payment will be made. Review the booking details before proceeding.">デモ専用施設です。実際の店舗予約や支払いは発生しません。予約内容を確認してからテスト予約を進めてください。</small>
   </div>
  </div>
 </section>
