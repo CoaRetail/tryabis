@@ -15,13 +15,6 @@ export function challengeEnabled(): boolean {
   return process.env.CHALLENGE_ENABLED === "true";
 }
 
-/** Human-authorized InstaWP exception only. Future origin is env-only (not hardcoded). */
-const APPROVED_TEMPORARY_DEMO = "https://abis-reserve-e2e-rc21-20261209.instawp.site";
-
-function originKey(href: string): string {
-  return href.replace(/\/$/, "").toLowerCase();
-}
-
 export function challengeBusinessUrl(): string {
   if (!challengeEnabled()) return "";
   const url = process.env.CHALLENGE_BUSINESS_URL?.trim() || "";
@@ -29,10 +22,6 @@ export function challengeBusinessUrl(): string {
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== "https:") return "";
-    const key = originKey(parsed.origin + (parsed.pathname || "/"));
-    if (key === originKey(APPROVED_TEMPORARY_DEMO)) {
-      return `${APPROVED_TEMPORARY_DEMO}/`;
-    }
     const host = parsed.hostname.toLowerCase();
     if (host.includes("instawp") || host.endsWith(".local")) return "";
     return parsed.href;

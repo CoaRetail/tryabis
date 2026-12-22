@@ -2,20 +2,12 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const APPROVED = "https://abis-reserve-e2e-rc21-20261209.instawp.site";
-
-function originKey(href) {
-  return href.replace(/\/$/, "").toLowerCase();
-}
-
 function challengeBusinessUrl(enabled, url) {
   if (enabled !== "true") return "";
   if (!url) return "";
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== "https:") return "";
-    const key = originKey(parsed.origin + (parsed.pathname || "/"));
-    if (key === originKey(APPROVED)) return `${APPROVED}/`;
     const host = parsed.hostname.toLowerCase();
     if (host.includes("instawp") || host.endsWith(".local")) return "";
     return parsed.href;
@@ -25,8 +17,8 @@ function challengeBusinessUrl(enabled, url) {
 }
 
 const cases = [
-  ["true", "https://abis-reserve-e2e-rc21-20261209.instawp.site/", `${APPROVED}/`],
-  ["true", "https://abis-reserve-e2e-rc21-20261209.instawp.site", `${APPROVED}/`],
+  ["true", "https://abis-reserve-e2e-rc21-20261209.instawp.site/", ""],
+  ["true", "https://abis-reserve-e2e-rc21-20261209.instawp.site", ""],
   ["true", "https://other-site.instawp.site/", ""],
   ["false", "https://abis-reserve-e2e-rc21-20261209.instawp.site/", ""],
   ["true", "https://example.com/shop", "https://example.com/shop"],
@@ -45,12 +37,35 @@ for (const [enabled, url, expect] of cases) {
   }
 }
 const siteJs = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../public/site.js"), "utf8");
+const lpHtml = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../content/lp.html"), "utf8");
 const promptChecks = [
   ["JA consumer open", "この事業者で予約をお願いします。"],
   ["EN consumer open", "I'd like to make a reservation with this business."],
   ["root interpolation", "${root}"],
   ["demoID name", "ABIS Demo ${demoID}"],
-  ["no gate in prompt", () => !siteJs.includes("認可ゲート")],
+  ["demo phone", "090-0000-0000"],
+  ["coming soon JA", () => lpHtml.includes("AI予約デモは公開準備中です。")],
+  ["coming soon EN", () => lpHtml.includes("The AI booking demo is coming soon.")],
+  ["no developer hold", () => !lpHtml.includes("このデプロイでは予約")],
+  ["five public agents", () => {
+    const block = /const agents=\[[\s\S]*?\];/.exec(siteJs)?.[0] || "";
+    return (
+      block.includes("['ChatGPT','openai','https://chatgpt.com/']") &&
+      block.includes("['Claude','claude','https://claude.ai/new']") &&
+      block.includes("['Gemini','gemini','https://gemini.google.com/app']") &&
+      block.includes("['Grok','grok','https://grok.com/']") &&
+      block.includes("['Muse','muse','https://cursor.com/']") &&
+      block.indexOf("ChatGPT") < block.indexOf("Claude") &&
+      block.indexOf("Claude") < block.indexOf("Gemini") &&
+      block.indexOf("Gemini") < block.indexOf("Grok") &&
+      block.indexOf("Grok") < block.indexOf("Muse") &&
+      !siteJs.includes("const reserveAgents")
+    );
+  }],
+  ["no API teach", () => !/discovery endpoint|\/\.well-known\/abis|wp-json\/abis/i.test(siteJs)],
+  ["no RC21 in HTML", () => !lpHtml.includes("instawp.site")],
+  ["no RC21 in JS", () => !siteJs.includes("instawp.site")],
+  ["demo terms link", () => lpHtml.includes("https://abis.coaretail.com/ja/demo-terms") && lpHtml.includes('data-abis="/demo-terms"')],
 ];
 for (const [name, check] of promptChecks) {
   const ok = typeof check === "function" ? check() : siteJs.includes(check);

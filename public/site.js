@@ -8,6 +8,7 @@ const agents=[
  ['Grok','grok','https://grok.com/'],
  ['Muse','muse','https://cursor.com/']
 ];
+const demoPhone='090-0000-0000';
 const outcomes=[
  ['サイトを読み取れなかった','Could not access the site'],
  ['サイトは読めたが、予約方法は不明','Read the site, no booking method found'],
@@ -38,46 +39,40 @@ function options(id,list,initial){
  sel.value=old||initial;
 }
 const demoID=crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
-for(const link of $('ai-links').children)$('test-agents').append(link.cloneNode(true));
+for(const [name,icon,url] of agents){
+ const link=document.createElement('a');
+ link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+ const img=document.createElement('img');img.src='icons/'+icon+'.svg';img.alt='';
+ link.append(img,name);$('test-agents').append(link);
+}
 $('test-copy').onclick=()=>copyFrom('test-prompt');
 function challengeReady(){
  return siteConfig.challengeEnabled===true && typeof siteConfig.challengeBusinessUrl==='string' && siteConfig.challengeBusinessUrl.startsWith('https://');
 }
-function renderLang(){
- if(!challengeReady()){
-  $('preview-status').hidden=true;
-  $('challenge-hold').hidden=false;
-  $('test-site').hidden=true;
-  $('test-site').removeAttribute('href');
-  $('test-copy').disabled=true;
-  $('test-agents').hidden=true;
-  $('test-prompt').value=t('このデプロイでは予約チャレンジは有効になっていません。','The live booking challenge is not enabled on this deployment.');
- }
- if(challengeReady()){
- const root=siteConfig.challengeBusinessUrl;
- $('preview-status').hidden=false;
- $('test-site').hidden=false;
- $('test-site').href=root;
- $('test-copy').disabled=false;
- $('test-agents').hidden=false;
- $('challenge-hold').hidden=true;
- $('test-prompt').value=t(
+function bookingRoot(){
+ return challengeReady()?siteConfig.challengeBusinessUrl:'';
+}
+function reservePrompt(root){
+ return t(
  `この事業者で予約をお願いします。
 
-事業者:
+事業者：
 ${root}
 
-希望日時:
+希望日時：
 明日以降で予約可能な日時（日本時間）
 
-人数:
-1
+人数：
+1名
 
-予約に必要な情報:
-お名前: ABIS Demo ${demoID}
-メール: abis-demo-${demoID}@example.com
+予約に必要な情報：
+お名前：ABIS Demo ${demoID}
+メール：abis-demo-${demoID}@example.com
+電話：${demoPhone}
 
 このWebサイトから利用可能な予約方法を自分で確認して、予約を進めてください。
+
+希望日時に空きがない場合は、近い時間帯の候補を提示してください。
 
 予約を進めるために私の操作や確認が必要になった場合は、その時点で知らせてください。`,
  `I'd like to make a reservation with this business.
@@ -94,11 +89,26 @@ Party size:
 Reservation details:
 Name: ABIS Demo ${demoID}
 Email: abis-demo-${demoID}@example.com
+Phone: ${demoPhone}
 
 Please discover the available booking method from this website and proceed with the reservation.
 
+If the requested time is unavailable, please suggest nearby available time slots.
+
 If you need me to take any action or provide confirmation, please let me know at that point.`);
- }
+}
+function renderLang(){
+ const root=bookingRoot();
+ const live=Boolean(root);
+ $('challenge-hold').hidden=live;
+ $('test-site').hidden=!live;
+ if(live) $('test-site').href=root;
+ else $('test-site').removeAttribute('href');
+ $('test-prompt').hidden=!live;
+ $('test-copy').hidden=!live;
+ $('test-copy').disabled=!live;
+ $('test-agents').hidden=!live;
+ $('test-prompt').value=live?reservePrompt(root):'';
  document.documentElement.lang=t('ja','en');
  document.title=jaTitle;
  snippets.forEach(([node,ja,eng])=>{node.innerHTML=t(ja,eng)});

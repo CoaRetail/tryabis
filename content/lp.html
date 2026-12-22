@@ -194,20 +194,21 @@
 <section id="reserve-demo">
  <div class="wrap block paired">
   <div>
-   <div class="eyebrow line">ABIS RESERVE ADAPTER</div>
-   <p id="preview-status" class="preview-status" hidden><span class="preview-kicker">PUBLIC PREVIEW</span><span data-en="PUBLIC PREVIEW">先行体験公開中</span></p>
-   <h2 data-en="Can your AI<br>actually make a reservation?">あなたのAIは、<br>予約までできる？</h2>
-   <p data-en="This challenge currently uses a temporary test environment. Booking completion may vary depending on your AI assistant and the availability of the test environment. No real-world booking or payment is involved.">現在、暫定テスト環境を使用しています。AIの機能や検証環境の稼働状況によって、予約を完了できない場合があります。実際の店舗予約や支払いは発生しません。</p>
-   <p data-en="Copy the prompt, open your agent, and paste it into a new chat. This is a test-only session. Confirm in the chat before any booking. At most one test booking. No real-world reservation or payment.">プロンプトをコピーし、下の一覧からAIを開いて新しい会話に貼り付けてください。テスト専用です。予約を進める前にチャット上で内容を確認してください。テスト予約は最大1件です。実際の店舗予約や支払いは行いません。</p>
-   <p id="challenge-hold" hidden data-en="The live AI reservation challenge is not enabled on this deployment.">このデプロイでは予約チャレンジは有効になっていません。</p>
-   <a id="test-site" href="#" target="_blank" rel="noopener noreferrer" hidden data-en="Visit the test site ↗">検証サイトを見る ↗</a>
+   <div class="eyebrow line">ABIS RESERVE ADAPTER / LIVE DEMO</div>
+   <h2 data-en="Can your AI actually make a reservation?">あなたのAIは、<br>予約までできる？</h2>
+   <p data-en="Just give your AI assistant a website URL.">WebサイトのURLを、いつものAIに渡すだけ。</p>
+   <p data-en="Experience how AI can check availability and proceed with a reservation at a demo business powered by ABIS.">ABISを導入したデモ施設で、AIが空き状況の確認から予約手続きまで進める体験をしてみましょう。</p>
+   <p data-en="Copy the reservation prompt and paste it into a new conversation with your preferred AI assistant.">予約プロンプトをコピーし、使い慣れたAIの新しいチャットに貼り付けてください。</p>
+   <p data-en="Experience AI-powered booking for yourself.">AIによる予約を、実際に体験してみましょう。</p>
+   <p id="challenge-hold" hidden data-en="The AI booking demo is coming soon.">AI予約デモは公開準備中です。</p>
+   <a id="test-site" href="#" target="_blank" rel="noopener noreferrer" hidden data-en="Visit the demo business">デモ施設のWebサイトを見る</a>
   </div>
   <div class="test-card">
-   <div class="eyebrow">TEST BOOKING &nbsp; / &nbsp; JST</div>
-   <textarea id="test-prompt" aria-label="テスト予約用プロンプト / Test booking prompt" rows="8" readonly></textarea>
-   <button class="btn primary" id="test-copy"><svg class="i"><use href="#copy"/></svg><span data-en="Copy booking prompt">予約プロンプトをコピー</span></button>
+   <div class="eyebrow">LIVE DEMO &nbsp; / &nbsp; JST</div>
+   <textarea id="test-prompt" aria-label="予約用プロンプト / Reservation prompt" rows="12" readonly></textarea>
+   <button class="btn primary" id="test-copy"><svg class="i"><use href="#copy"/></svg><span data-en="Copy reservation prompt">予約プロンプトをコピー</span></button>
    <div class="ai-links" id="test-agents"></div>
-   <small data-en="Test only. Human confirmation is required before any booking. At most one test booking. No real-world reservation or payment. Authorization remains on the Reserve Adapter.">テスト専用です。予約前にあなたの確認が必要です。テスト予約は最大1件です。実際の店舗予約や支払いは行いません。認可はReserve Adapter側で制御されます。</small>
+   <small data-en="This is a dedicated demo business. No real-world appointment or payment will be made. Review the booking details before proceeding.">デモ専用施設です。実際の店舗予約や支払いは発生しません。予約内容を確認してからテスト予約を進めてください。</small>
   </div>
  </div>
 </section>
@@ -233,6 +234,7 @@
 <footer><div class="wrap foot">
  <a class="brand" href="#top"><img src="abis.png" alt="" width="34" height="34">ABIS</a>
  <a data-abis="" href="https://abis.coaretail.com/ja" target="_blank" rel="noopener noreferrer" data-en="About ABIS">ABIS公式サイト</a>
+ <a data-abis="/demo-terms" href="https://abis.coaretail.com/ja/demo-terms" target="_blank" rel="noopener noreferrer" data-en="Demo Terms">デモ利用条件</a>
  <button id="foot-share">#TryABIS</button>
  <span>© CoaRetail G.K.</span>
 </div></footer>

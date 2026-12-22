@@ -17,15 +17,15 @@ Production branch: `main`
 Production:
 
 - `SITE_URL=https://tryabis.coaretail.com`
-- `CHALLENGE_ENABLED=false`
-- `CHALLENGE_BUSINESS_URL=` (empty until challenge approval)
+- `CHALLENGE_ENABLED=false` until HD-RES-207 Demo Terms are live on abis.coaretail.com
+- `CHALLENGE_BUSINESS_URL=` until then; then `https://reference-business.abis.coaretail.com/`
 - `PUBLIC_INDEXING=false`
 - `DATABASE_URL` production-only connection string
 
 Preview:
 
 - `CHALLENGE_ENABLED=true` only after Human Preview env approval (see `docs/RESERVE-PUBLIC-PREVIEW.md`)
-- `CHALLENGE_BUSINESS_URL` from env (do not hardcode). Temporary approved origin: `https://abis-reserve-e2e-rc21-20261209.instawp.site/`
+- `CHALLENGE_BUSINESS_URL` from env (do not hardcode). Preview and Production-intended origin: `https://reference-business.abis.coaretail.com/`. InstaWP hosts are blocked.
 - `PUBLIC_INDEXING=false`
 - `DATABASE_URL` preview-only connection string (optional)
 
