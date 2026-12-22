@@ -8,12 +8,6 @@ const agents=[
  ['Grok','grok','https://grok.com/'],
  ['Muse','muse','https://cursor.com/']
 ];
-const reserveAgents=[
- ['ChatGPT','openai','https://chatgpt.com/'],
- ['Gemini','gemini','https://gemini.google.com/app'],
- ['Grok','grok','https://grok.com/'],
- ['Muse','muse','https://cursor.com/']
-];
 const demoPhone='090-0000-0000';
 const outcomes=[
  ['サイトを読み取れなかった','Could not access the site'],
@@ -45,7 +39,7 @@ function options(id,list,initial){
  sel.value=old||initial;
 }
 const demoID=crypto.getRandomValues(new Uint32Array(1))[0].toString(36);
-for(const [name,icon,url] of reserveAgents){
+for(const [name,icon,url] of agents){
  const link=document.createElement('a');
  link.href=url;link.target='_blank';link.rel='noopener noreferrer';
  const img=document.createElement('img');img.src='icons/'+icon+'.svg';img.alt='';

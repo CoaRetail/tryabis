@@ -1,34 +1,36 @@
-# Reserve public preview (temporary demo origin)
+# Reserve public preview (demo origin)
 
-Human Authority: TRYABIS-RESERVE-DEMO-003 (+ origin migration addendum).
+Human Authority: TRYABIS-RESERVE-PRODUCTION-002A.
 
-The booking prompt URL, the “visit test site” link, and JA/EN prompt bodies all read the same server-injected value from `CHALLENGE_BUSINESS_URL` (`site-config.challengeBusinessUrl`). Do not hardcode a business URL in HTML or JS.
+The booking prompt URL, the “visit demo business” link, clipboard copy, and JA/EN prompt bodies all read the same server-injected value from `CHALLENGE_BUSINESS_URL` (`site-config.challengeBusinessUrl`). Do not hardcode a business URL in HTML or JS.
 
-Current temporary origin (exact InstaWP exception only):
+Public demo origin:
 
-`https://abis-reserve-e2e-rc21-20261209.instawp.site/`
+`https://reference-business.abis.coaretail.com/`
 
-Other InstaWP hosts remain blocked. `.local` remains blocked.
+InstaWP hosts (including former RC21) and `.local` are blocked. Do not re-enable them as a public Challenge URL.
 
-## Planned production values (do not enable in this change)
+## Production values (do not enable in this change)
 
-Authority TRYABIS-RESERVE-PRODUCTION-002: LP copy and consumer prompt are production-demo ready. Production remains `CHALLENGE_ENABLED=false` until a separate Human publication approval covering demo safety, execution authorization, evidence isolation, and closed payment paths.
+Authority TRYABIS-RESERVE-PRODUCTION-002 / 002A: LP copy and consumer prompt are production-demo ready. Production remains `CHALLENGE_ENABLED=false` until a separate Human publication approval covering demo safety, execution authorization, evidence isolation, and closed payment paths.
 
-Intended values after that approval:
+Intended Production values after that approval:
 
 - `CHALLENGE_ENABLED=true`
 - `CHALLENGE_BUSINESS_URL=https://reference-business.abis.coaretail.com/`
 
-That host is not InstaWP, so no InstaWP allowlist change is required. Do not treat public participant bookings as official development evidence. Do not claim four-agent proof on the same Starter version until development-lead evidence is confirmed.
+Do not treat public participant bookings as official development evidence. Do not claim five-agent booking success.
 
-## URL switch procedure
+## Preview URL switch (Human)
 
-1. In Vercel → Project `tryabis` → Settings → Environment Variables.
-2. Set Preview (not Production) values:
+If Preview still shows the former RC21 InstaWP host, update environment variables and redeploy:
+
+1. Vercel → Project `tryabis` → Settings → Environment Variables.
+2. Preview (not Production):
    - `CHALLENGE_ENABLED=true`
-   - `CHALLENGE_BUSINESS_URL=https://abis-reserve-e2e-rc21-20261209.instawp.site/`
-3. Redeploy the Preview deployment. Do not merge to `main` until Human Preview review.
-4. Later switch: update `CHALLENGE_BUSINESS_URL` only, then redeploy. If the new host is InstaWP, add a new Human-authorized exact-match exception in `src/config.ts` first. Do not allow all InstaWP sites.
+   - `CHALLENGE_BUSINESS_URL=https://reference-business.abis.coaretail.com/`
+3. Remove or overwrite any Preview value still set to `https://abis-reserve-e2e-rc21-20261209.instawp.site/`.
+4. Redeploy the Preview deployment for this branch. Do not merge to `main` until Human publication approval.
 5. Production stays `CHALLENGE_ENABLED=false` until Human confirms evidence isolation and execution authorization.
 
 ## Isolation

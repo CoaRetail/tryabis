@@ -25,7 +25,7 @@ Production:
 Preview:
 
 - `CHALLENGE_ENABLED=true` only after Human Preview env approval (see `docs/RESERVE-PUBLIC-PREVIEW.md`)
-- `CHALLENGE_BUSINESS_URL` from env (do not hardcode). Production-intended origin after Human publication approval: `https://reference-business.abis.coaretail.com/`. Temporary InstaWP exception remains documented in `docs/RESERVE-PUBLIC-PREVIEW.md`.
+- `CHALLENGE_BUSINESS_URL` from env (do not hardcode). Preview and Production-intended origin: `https://reference-business.abis.coaretail.com/`. InstaWP hosts are blocked.
 - `PUBLIC_INDEXING=false`
 - `DATABASE_URL` preview-only connection string (optional)
 
