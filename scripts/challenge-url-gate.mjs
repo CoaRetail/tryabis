@@ -44,8 +44,10 @@ const promptChecks = [
   ["root interpolation", "${root}"],
   ["demoID name", "ABIS Demo ${demoID}"],
   ["demo phone", "090-0000-0000"],
-  ["coming soon JA", () => lpHtml.includes("AI予約デモは公開準備中です。")],
-  ["coming soon EN", () => lpHtml.includes("The AI booking demo is coming soon.")],
+  ["hold JA", () => lpHtml.includes("AI予約デモは一時的に利用できません。")],
+  ["hold EN", () => lpHtml.includes("The AI booking demo is temporarily unavailable.")],
+  ["no coming-soon leftover", () => !lpHtml.includes("公開準備中") && !lpHtml.includes("coming soon") && !lpHtml.includes("新規受付は現在準備中")],
+  ["download CTA", () => lpHtml.includes("ABISをダウンロード") && lpHtml.includes('data-en="Download ABIS"')],
   ["no developer hold", () => !lpHtml.includes("このデプロイでは予約")],
   ["five public agents", () => {
     const block = /const agents=\[[\s\S]*?\];/.exec(siteJs)?.[0] || "";
