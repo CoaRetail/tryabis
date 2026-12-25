@@ -19,7 +19,7 @@ Production:
 - `SITE_URL=https://tryabis.coaretail.com`
 - `CHALLENGE_ENABLED=false` until HD-RES-207 Demo Terms are live on abis.coaretail.com
 - `CHALLENGE_BUSINESS_URL=` until then; then `https://reference-business.abis.coaretail.com/`
-- `PUBLIC_INDEXING=false`
+- `PUBLIC_INDEXING=true`
 - `DATABASE_URL` production-only connection string
 
 Preview:

@@ -49,10 +49,14 @@ export const COPY = {
     title: "Try ABIS — AIは予約できる？ | AI Reservation Challenge",
     description:
       "いつものAIにサイトURLを渡して、予約操作がどこまで進むかを試す参加型チャレンジ。#TryABIS",
+    ogImageAlt: "Try ABIS — AIは予約できる？ | AI Reservation Challenge",
+    ogLocale: "ja_JP",
   },
   en: {
     title: "Try ABIS — Can AI book your business? | AI Reservation Challenge",
     description:
       "Give your usual AI a website URL and see how far it gets toward a reservation. #TryABIS",
+    ogImageAlt: "Try ABIS — Can AI book your business? | AI Reservation Challenge",
+    ogLocale: "en_US",
   },
 } as const;

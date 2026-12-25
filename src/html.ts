@@ -14,8 +14,19 @@ import {
 
 const template = readFileSync(join(process.cwd(), "content/lp.html"), "utf8");
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
 export function renderLp(lang: Locale, origin: string, indexable: boolean): string {
   const copy = COPY[lang];
+  const title = escapeHtml(copy.title);
+  const description = escapeHtml(copy.description);
+  const ogImageAlt = escapeHtml(copy.ogImageAlt);
   const canonical = `${siteUrl()}/${lang}`;
   const ogImage = `${siteUrl()}/og/tryabis.jpg`;
   const robots = indexable
@@ -46,17 +57,19 @@ export function renderLp(lang: Locale, origin: string, indexable: boolean): stri
 
   let html = template
     .replaceAll("%%ORIGIN%%", origin.replace(/\/$/, ""))
-    .replace("%%PLACES%%", JSON.stringify(places))
+    .replaceAll("%%PLACES%%", JSON.stringify(places))
     .replaceAll("%%LANG%%", lang)
-    .replace("%%TITLE%%", copy.title)
-    .replace("%%DESCRIPTION%%", copy.description)
-    .replace("%%ROBOTS%%", robots)
+    .replaceAll("%%TITLE%%", title)
+    .replaceAll("%%DESCRIPTION%%", description)
+    .replaceAll("%%ROBOTS%%", robots)
     .replaceAll("%%OG_IMAGE%%", ogImage)
-    .replace("%%OG_URL%%", canonical)
-    .replace("%%CANONICAL_BLOCK%%", hreflang)
-    .replace("%%JSONLD%%", jsonLd)
-    .replace("%%SITE_CONFIG%%", config)
-    .replace(
+    .replaceAll("%%OG_IMAGE_ALT%%", ogImageAlt)
+    .replaceAll("%%OG_LOCALE%%", copy.ogLocale)
+    .replaceAll("%%OG_URL%%", canonical)
+    .replaceAll("%%CANONICAL_BLOCK%%", hreflang)
+    .replaceAll("%%JSONLD%%", jsonLd)
+    .replaceAll("%%SITE_CONFIG%%", config)
+    .replaceAll(
       "%%CHALLENGE_ATTR%%",
       challengeEnabled() && challengeBusinessUrl() ? "on" : "off",
     );

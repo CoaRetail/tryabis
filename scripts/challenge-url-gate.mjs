@@ -70,6 +70,26 @@ const promptChecks = [
   ["no RC21 in JS", () => !siteJs.includes("instawp.site")],
   ["demo terms link", () => lpHtml.includes("https://abis.coaretail.com/ja/demo-terms") && lpHtml.includes('data-abis="/demo-terms"')],
 ];
+const htmlTs = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/html.ts"), "utf8");
+const configTs = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../src/config.ts"), "utf8");
+const ogChecks = [
+  ["title replaceAll", () => htmlTs.includes('replaceAll("%%TITLE%%"')],
+  ["description replaceAll", () => htmlTs.includes('replaceAll("%%DESCRIPTION%%"')],
+  ["no first-only TITLE replace", () => !htmlTs.includes('.replace("%%TITLE%%"')],
+  ["og width 1731", () => lpHtml.includes('og:image:width" content="1731"')],
+  ["og height 909", () => lpHtml.includes('og:image:height" content="909"')],
+  ["og locale placeholder", () => lpHtml.includes("%%OG_LOCALE%%")],
+  ["og alt placeholder", () => lpHtml.includes("%%OG_IMAGE_ALT%%")],
+  ["preview host guard", () => configTs.includes("vercel.app") && configTs.includes("shouldIndex")],
+];
+for (const [name, check] of ogChecks) {
+  if (!check()) {
+    console.error("FAIL og", name);
+    failed += 1;
+  } else {
+    console.log("PASS og", name);
+  }
+}
 for (const [name, check] of promptChecks) {
   const ok = typeof check === "function" ? check() : siteJs.includes(check);
   if (!ok) {
