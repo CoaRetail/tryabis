@@ -111,8 +111,8 @@
       send_page_view: false,
       page_location: loc.page_location,
       page_referrer: loc.page_referrer,
-      cookie_domain: location.hostname,
-      cookie_flags: 'SameSite=Lax',
+      cookie_domain: 'none',
+      cookie_flags: location.protocol === 'https:' ? 'SameSite=Lax;Secure' : 'SameSite=Lax',
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
@@ -132,8 +132,9 @@
     document.cookie.split(';').forEach((part) => {
       const name = part.split('=')[0].trim();
       if (!/^(_ga|_gid|_gat|_gcl|_dc_gtm)/.test(name)) return;
-      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
-      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + host;
+      const expire = '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      document.cookie = name + expire;
+      document.cookie = name + expire + ';domain=' + host;
     });
   }
 

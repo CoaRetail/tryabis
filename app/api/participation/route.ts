@@ -26,7 +26,7 @@ function unavailable() {
 }
 
 function isolatedMapMock(): "ok" | "fail" | null {
-  if (process.env.VERCEL) return null;
+  if (process.env.VERCEL || process.env.VERCEL_URL) return null;
   const mode = process.env.HD_ISOLATED_MAP_MOCK?.trim();
   if (mode === "ok" || mode === "fail") return mode;
   return null;
