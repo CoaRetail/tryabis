@@ -21,7 +21,9 @@ Never send site URL, prompts, booking fields, emails, or map receipt IDs.
 
 Events before consent are dropped. Decline or withdraw unloads gtag and clears `_ga` cookies.
 
-`page_location` / `page_referrer` / `link_url` keep UTM / gclid / gbraid / wbraid only. Other query keys are stripped client-side, including collect `dl`/`dr`.
+`send_page_view` is false. After consent, one explicit `page_view` is sent with sanitized `page_location` / `page_referrer` (UTM / gclid / gbraid / wbraid only). Custom events include the same location fields.
+
+Do not patch `fetch`, `sendBeacon`, `XMLHttpRequest`, or `dataLayer.push`. Enhanced-measurement auto events may still attach the browser URL; keep Form interactions off.
 
 Cookies use `cookie_domain = location.hostname` (host-only). Withdraw deletes `_ga*` on this host only — not `.coaretail.com`.
 
