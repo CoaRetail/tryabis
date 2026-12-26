@@ -174,6 +174,7 @@
         render();
       }
       active.done=true;active.error=false;
+      window.tryabisGa?.event('challenge_complete',{cta_location:'world_map'});
     }catch{active.error=true}
     finally{
       active.sending=false;

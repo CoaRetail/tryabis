@@ -11,6 +11,7 @@ import {
   siteUrl,
   type Locale,
 } from "./config";
+import { gaEnabled, gaMeasurementId } from "./ga";
 
 const template = readFileSync(join(process.cwd(), "content/lp.html"), "utf8");
 
@@ -53,6 +54,8 @@ export function renderLp(lang: Locale, origin: string, indexable: boolean): stri
     hashtag: HASHTAG,
     challengeEnabled: challengeEnabled() && Boolean(challengeBusinessUrl()),
     challengeBusinessUrl: challengeBusinessUrl(),
+    gaEnabled: gaEnabled(),
+    gaMeasurementId: gaMeasurementId(),
   });
 
   let html = template
