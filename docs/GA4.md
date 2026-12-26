@@ -13,12 +13,18 @@ There is no Content-Security-Policy header today. Do not add a CSP that blocks `
 
 ## Events
 
-Allowed names: `ai_agent_click`, `demo_start`, `challenge_start`, `challenge_complete`, `download_click`, `video_click`, `pricing_click`.
+Allowed names: `ai_agent_click`, `demo_start`, `challenge_start`, `challenge_complete`, `challenge_share`, `download_click`, `illustration_demo_open`.
 
 Allowed params: `agent_name`, `language`, `cta_location`, `demo_type`.
 
 Never send site URL, prompts, booking fields, emails, or map receipt IDs.
 
-`pricing_click` has no CTA on the current LP.
+Events before consent are dropped. Decline or withdraw unloads gtag and clears `_ga` cookies.
 
-`video_click` maps to the hero “Watch demo” illustration dialog, not an external video host.
+`page_location` keeps UTM / gclid only.
+
+GA4 Admin: turn **off Form interactions** in Enhanced measurement (the challenge form contains a business URL field). Keep page views, outbound clicks, and file downloads unless a later audit says otherwise.
+
+`download_click` is the ABIS Starter CTA, not the share-image PNG download.
+
+`challenge_complete` fires only after a successful world-map POST.

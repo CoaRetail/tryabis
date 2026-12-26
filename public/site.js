@@ -236,7 +236,7 @@ $('native-share').onclick=async()=>{try{await navigator.share({text:$('share-tex
 $('share-top').onclick=$('foot-share').onclick=()=>share(false);
 $('share-result').onclick=()=>{
  if(chosen===null)return;
- track('challenge_complete',{agent_name:agentName(),cta_location:'share_result'});
+ track('challenge_share',{agent_name:agentName(),cta_location:'share_result'});
  share(true);
 };
 async function drawCard(){
@@ -276,7 +276,7 @@ function toggle(){
  drawDemo();
 }
 $('demo-open').onclick=()=>{
- track('video_click',{cta_location:'hero',demo_type:'illustration'});
+ track('illustration_demo_open',{cta_location:'hero',demo_type:'illustration'});
  $('demo').showModal();playing=false;elapsed=0;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){elapsed=12000;drawDemo()}else toggle();
 };

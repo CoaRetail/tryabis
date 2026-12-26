@@ -234,6 +234,7 @@
  <details><summary data-en="Does a failed test mean my site is incompatible?">途中で止まったら、AI非対応ということですか？</summary><p data-en="No. Access restrictions, the AI's browsing tools and changing availability can affect results. Try a new chat with the same conditions, or compare assistants.">この結果だけでは判断できません。AIの閲覧機能やサイトのアクセス制限、空き状況の変化でも結果は変わります。同じ条件で新しいチャットを開くか、別のAIでも試してください。</p></details>
  <details><summary data-en="How does the world map count entries?">世界地図は何を数えていますか？</summary><p data-en="After testing, choose your country or region and add one entry. This is a voluntary count of submitted tests, not unique people or confirmed bookings. A new test can count again. We only store a country code and a hash of a random ID to prevent duplicate submissions. Pins are approximate region markers. Sample data is kept separate.">検証結果を選んでから、任意で国・地域を選んで追加した回数です。再検証も別の1件として参加できます。参加者の実人数や予約成立数は集計していません。地図用に保存するのは国・地域コードと、二重集計を防ぐランダムなIDのハッシュ値です。光の位置は各国・地域の代表点です。表示例は実際の集計には含みません。</p></details>
  <details><summary data-en="What information gets shared?">シェアすると何が公開されますか？</summary><p data-en="Your post draft contains the AI name, your selected result, the hashtag and the challenge link. Your site and test details stay out of the post. Pasting a prompt into an AI sends the details to that service.">シェア文には、AI名、選んだ結果、ハッシュタグ、実験ページのリンクだけが入ります。入力したURLや日時は含まれません。プロンプトを外部AIに貼り付けると、そのサービスには検証条件が渡ります。</p></details>
+ <details><summary data-en="Do you use analytics cookies?">アクセス解析Cookieは使いますか？</summary><p data-en="Only after you agree. Google Analytics then records page views and button names. Your tested website URL, prompts, booking details and map IDs are not sent. Change this from Analytics cookies in the footer.">同意した場合のみです。Google Analyticsはページ表示とボタン名などを記録します。検証した店舗URL、プロンプト、予約内容、地図のIDは送りません。フッターの「アクセス解析」から変更できます。</p></details>
  </div>
 </section>
 </main>
@@ -242,6 +243,7 @@
  <a data-abis="" href="https://abis.coaretail.com/ja" target="_blank" rel="noopener noreferrer" data-en="About ABIS">ABIS公式サイト</a>
  <a data-abis="/demo-terms" href="https://abis.coaretail.com/ja/demo-terms" target="_blank" rel="noopener noreferrer" data-en="Demo Terms">デモ利用条件</a>
  <button id="foot-share">#TryABIS</button>
+ <button type="button" id="ga-prefs" hidden data-en="Analytics cookies">アクセス解析</button>
  <span>© CoaRetail G.K.</span>
 </div></footer>
 <dialog id="demo" aria-labelledby="demo-h">
@@ -268,7 +270,7 @@
 </dialog>
 <div id="toast" role="status"></div>
 <div id="ga-consent" hidden>
- <p data-en="This site can measure visits with Google Analytics after you agree. We do not send your site URL, prompts, or booking details.">同意後のみ、Google Analyticsでアクセスを計測します。店舗URL、プロンプト、予約内容は送りません。</p>
+ <p data-en="Optional Google Analytics after you agree. We do not send your site URL, prompts, booking details, or map IDs. You can change this anytime from Analytics cookies in the footer.">任意のGoogle Analyticsです。同意後のみ計測します。店舗URL、プロンプト、予約内容、地図のIDは送りません。フッターの「アクセス解析」からいつでも変更できます。</p>
  <div>
   <button type="button" id="ga-consent-yes" class="btn primary" data-en="Agree">同意する</button>
   <button type="button" id="ga-consent-no" class="plain" data-en="Decline">同意しない</button>

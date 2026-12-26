@@ -8,27 +8,35 @@ const src = readFileSync(join(root, "public/tryabis-ga.js"), "utf8");
 const html = readFileSync(join(root, "content/lp.html"), "utf8");
 const site = readFileSync(join(root, "public/site.js"), "utf8");
 const world = readFileSync(join(root, "public/world.js"), "utf8");
+const ga = readFileSync(join(root, "src/ga.ts"), "utf8");
 
 const events = [
   "ai_agent_click",
   "demo_start",
   "challenge_start",
   "challenge_complete",
+  "challenge_share",
   "download_click",
-  "video_click",
+  "illustration_demo_open",
 ];
 
 for (const name of events) {
   assert.match(src, new RegExp(`'${name}'`));
 }
-assert.match(src, /PARAMS = new Set\(\['agent_name', 'language', 'cta_location', 'demo_type'\]\)/);
-assert.doesNotMatch(src, /page_location|user_id|email|prompt|url\.href/);
+assert.doesNotMatch(src, /queue/);
+assert.doesNotMatch(src, /video_click|pricing_click/);
+assert.match(src, /if \(!loaded\) return/);
+assert.match(src, /utm_source/);
+assert.match(src, /clearGaCookies/);
 assert.match(html, /id="ga-consent"/);
+assert.match(html, /id="ga-prefs"/);
 assert.match(html, /tryabis-ga\.js/);
 assert.equal((html.match(/gtag\/js/g) || []).length, 0);
-assert.match(site, /tryabisGa\?\.event/);
+assert.match(site, /challenge_share/);
+assert.match(site, /illustration_demo_open/);
+assert.doesNotMatch(site, /challenge_complete|video_click/);
 assert.match(world, /challenge_complete/);
-assert.doesNotMatch(site, /gtag\('config'/);
-assert.doesNotMatch(world, /gtag\('config'/);
+assert.match(ga, /VERCEL_ENV !== "production"/);
+assert.doesNotMatch(src + site + world + ga, /G-E48Q2PGR8J/);
 
 console.log("ga-events-gate PASS");
