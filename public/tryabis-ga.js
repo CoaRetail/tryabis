@@ -24,24 +24,47 @@
   if (!enabled) return;
 
   let loaded = false;
+  let pageViewSent = false;
 
   function language() {
     return document.documentElement.lang === 'en' ? 'en' : 'ja';
   }
 
-  function pageLocation() {
-    const u = new URL(location.href);
-    const q = new URLSearchParams();
-    for (const key of UTM) {
-      if (u.searchParams.has(key)) q.set(key, u.searchParams.get(key) || '');
+  function sanitizeUrlString(href) {
+    if (!href || typeof href !== 'string') return '';
+    try {
+      const u = new URL(href, location.origin);
+      const q = new URLSearchParams();
+      for (const key of UTM) {
+        if (u.searchParams.has(key)) q.set(key, u.searchParams.get(key) || '');
+      }
+      u.search = q.toString();
+      u.hash = '';
+      u.username = '';
+      u.password = '';
+      return u.toString();
+    } catch {
+      return '';
     }
-    u.search = q.toString();
-    u.hash = '';
-    return u.toString();
+  }
+
+  function pageLocation() {
+    return sanitizeUrlString(location.href);
+  }
+
+  function pageReferrer() {
+    return document.referrer ? sanitizeUrlString(document.referrer) : '';
+  }
+
+  function locationFields() {
+    return {
+      page_location: pageLocation(),
+      page_referrer: pageReferrer(),
+    };
   }
 
   function sanitize(params) {
-    const out = { language: language() };
+    const out = { language: language(), ...locationFields() };
     if (!params || typeof params !== 'object') return out;
     for (const key of PARAMS) {
       const value = params[key];
@@ -69,13 +92,21 @@
       ad_user_data: 'denied',
       ad_personalization: 'denied',
     });
+    const loc = locationFields();
     window.gtag('config', id, {
       anonymize_ip: true,
-      send_page_view: true,
-      page_location: pageLocation(),
+      send_page_view: false,
+      page_location: loc.page_location,
+      page_referrer: loc.page_referrer,
+      cookie_domain: location.hostname,
+      cookie_flags: 'SameSite=Lax',
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
+    if (!pageViewSent) {
+      pageViewSent = true;
+      window.gtag('event', 'page_view', loc);
+    }
     const s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
@@ -85,20 +116,17 @@
 
   function clearGaCookies() {
     const host = location.hostname;
-    const parts = host.split('.');
-    const domains = ['', host];
-    if (parts.length > 1) domains.push('.' + parts.slice(-2).join('.'));
     document.cookie.split(';').forEach((part) => {
       const name = part.split('=')[0].trim();
       if (!/^(_ga|_gid|_gat|_gcl|_dc_gtm)/.test(name)) return;
-      for (const domain of domains) {
-        const domainAttr = domain ? ';domain=' + domain : '';
-        document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + domainAttr;
-      }
+      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + host;
     });
   }
 
   function unloadTag() {
+    loaded = false;
+    pageViewSent = false;
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
         analytics_storage: 'denied',
@@ -108,7 +136,6 @@
       });
     }
     document.querySelectorAll('script[data-tryabis-ga="1"]').forEach((el) => el.remove());
-    loaded = false;
     window.gtag = function noop() {};
     clearGaCookies();
   }

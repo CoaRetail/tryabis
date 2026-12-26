@@ -21,9 +21,13 @@ Never send site URL, prompts, booking fields, emails, or map receipt IDs.
 
 Events before consent are dropped. Decline or withdraw unloads gtag and clears `_ga` cookies.
 
-`page_location` keeps UTM / gclid only.
+`send_page_view` is false. After consent, one explicit `page_view` is sent with sanitized `page_location` / `page_referrer` (UTM / gclid / gbraid / wbraid only). Custom events include the same location fields.
 
-GA4 Admin: turn **off Form interactions** in Enhanced measurement (the challenge form contains a business URL field). Keep page views, outbound clicks, and file downloads unless a later audit says otherwise.
+Do not patch `fetch`, `sendBeacon`, `XMLHttpRequest`, or `dataLayer.push`. Enhanced-measurement auto events may still attach the browser URL; keep Form interactions off.
+
+Cookies use `cookie_domain = location.hostname` (host-only). Withdraw deletes `_ga*` on this host only — not `.coaretail.com`.
+
+GA4 Admin: Form interactions **off**. Data redaction is a **denylist of parameter names**, not an allowlist, so it cannot replace the client filter. Optional defense: Admin → Data streams → Redact data → URL query parameters, add names you already know (do not list UTM/gclid). Email redaction may stay on.
 
 `download_click` is the ABIS Starter CTA, not the share-image PNG download.
 
