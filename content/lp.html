@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="/world.css">
 <script id="places" type="application/json">%%PLACES%%</script>
+<script src="/tryabis-ga.js" defer></script>
 <script src="site.js" defer></script>
 <script src="/world.js" defer></script>
 </head>
@@ -266,4 +267,11 @@
  <button class="plain" id="native-share" data-en="More sharing options">その他の方法で共有</button>
 </dialog>
 <div id="toast" role="status"></div>
+<div id="ga-consent" hidden>
+ <p data-en="This site can measure visits with Google Analytics after you agree. We do not send your site URL, prompts, or booking details.">同意後のみ、Google Analyticsでアクセスを計測します。店舗URL、プロンプト、予約内容は送りません。</p>
+ <div>
+  <button type="button" id="ga-consent-yes" class="btn primary" data-en="Agree">同意する</button>
+  <button type="button" id="ga-consent-no" class="plain" data-en="Decline">同意しない</button>
+ </div>
+</div>
 </body></html>

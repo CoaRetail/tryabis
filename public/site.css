@@ -318,6 +318,9 @@ progress{flex:1;min-width:0;height:7px;accent-color:var(--red)}
 }
 @media(max-width:382px){:lang(en) .actions .i{display:none}}
 @media(max-width:343px){.actions{gap:10px}.play{gap:4px}.actions .primary{padding-inline:.73em}.intro br{display:none}}
+#ga-consent{position:fixed;z-index:20;inset:auto 16px 16px;max-width:42rem;padding:18px 20px;border:1px solid var(--border);border-radius:16px;background:#121212f2;box-shadow:0 12px 40px #0008}
+#ga-consent p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.6}
+#ga-consent div{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 @media(prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 #reserve-demo{background:linear-gradient(90deg,#090909de,#090909bd),url(reserved.webp) center/cover;border-bottom:1px solid #333;color:white}

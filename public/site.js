@@ -167,6 +167,7 @@ $('conditions').onsubmit=e=>{
  const next={url:url.href,date,time,count};
  if(JSON.stringify(sample)!==JSON.stringify(next)){last=null;resetResult()}
  sample=next;$('prompt').value=makePrompt(sample);go(1);
+ track('challenge_start',{cta_location:'challenge_form'});
 };
 $('edit').onclick=()=>go(0);
 $('to-result').onclick=()=>go(2);
@@ -185,6 +186,9 @@ function updateResult(){
  if(last)$('compare').textContent=t('前回','Previous')+' ('+name(last.agent)+')  '+t(...outcomes[last.result])+(chosen===null?'':'\n'+t('今回','Current')+' ('+agentName()+')  '+t(...outcomes[chosen]));
 }
 $('agent').onchange=updateResult;
+function track(name,params){
+ window.tryabisGa?.event(name,params);
+}
 function toast(msg){
  clearTimeout(toastTimer);const el=$('toast');(document.querySelector('dialog[open]')||document.body).append(el);
  el.textContent=msg;toastTimer=setTimeout(()=>el.textContent='',2800);
@@ -200,6 +204,20 @@ async function copyFrom(field){
  toast(t('コピーしました','Copied'));
 }
 $('copy-prompt').onclick=()=>copyFrom('prompt');
+$('test-copy').addEventListener('click',()=>track('demo_start',{cta_location:'reserve_demo',demo_type:'live'}));
+$('test-site').addEventListener('click',()=>track('demo_start',{cta_location:'demo_site',demo_type:'live'}));
+$('ai-links').addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(a)track('ai_agent_click',{agent_name:a.textContent.trim(),cta_location:'challenge_prompt'});
+});
+$('test-agents').addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(a)track('ai_agent_click',{agent_name:a.textContent.trim(),cta_location:'reserve_demo'});
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-abis="/download"]');
+ if(a)track('download_click',{cta_location:'product'});
+});
 $('copy-share').onclick=()=>copyFrom('share-text');
 function share(result){
  const link=(siteConfig.siteUrl||location.origin)+'/'+t('ja','en');
@@ -216,7 +234,11 @@ function share(result){
 }
 $('native-share').onclick=async()=>{try{await navigator.share({text:$('share-text').value})}catch(err){if(err.name!=='AbortError')toast(t('投稿文のコピーをお試しください','Copy the text to share instead.'))}};
 $('share-top').onclick=$('foot-share').onclick=()=>share(false);
-$('share-result').onclick=()=>{if(chosen!==null)share(true)};
+$('share-result').onclick=()=>{
+ if(chosen===null)return;
+ track('challenge_complete',{agent_name:agentName(),cta_location:'share_result'});
+ share(true);
+};
 async function drawCard(){
  try{
   await document.fonts.ready;const img=$('hero-img');await img.decode();
@@ -254,6 +276,7 @@ function toggle(){
  drawDemo();
 }
 $('demo-open').onclick=()=>{
+ track('video_click',{cta_location:'hero',demo_type:'illustration'});
  $('demo').showModal();playing=false;elapsed=0;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){elapsed=12000;drawDemo()}else toggle();
 };

@@ -21,6 +21,7 @@ Production:
 - `CHALLENGE_BUSINESS_URL=` until then; then `https://reference-business.abis.coaretail.com/`
 - `PUBLIC_INDEXING=true`
 - `DATABASE_URL` production-only connection string
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` production-only (`G-…`). Omit on Preview.
 
 Preview:
 
