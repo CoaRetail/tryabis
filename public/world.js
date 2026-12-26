@@ -134,7 +134,7 @@
     if(visible&&!document.hidden)sync();schedule();
   });
   function newTest(){
-    ticket={id:null,region:'',sending:false,done:false,error:false};
+    ticket={id:null,region:'',sending:false,done:false,error:false,counted:false};
     checkEntry();
   }
   function checkEntry(){
@@ -160,21 +160,31 @@
     const seq=++requestNo;
     checkEntry();
     try{
-      active.id??=crypto.randomUUID();
+      active.id??=(typeof crypto.randomUUID==='function')
+        ?crypto.randomUUID()
+        :(function(){
+          const b=crypto.getRandomValues(new Uint8Array(16));
+          b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+          const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+          return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+        })();
       const response=await fetch(endpoint,{
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({country:active.region,id:active.id}),signal:AbortSignal.timeout(10000)
       });
       if(!response.ok)throw Error();
       const json=await response.json();
+      snapshot(json);
       if(seq===requestNo){
-        snapshot(json);
         if(example)updateLink(false);
         example=false;picked=active.region;key='';
         render();
       }
       active.done=true;active.error=false;
-      window.tryabisGa?.event('challenge_complete',{cta_location:'world_map'});
+      if(!active.counted){
+        active.counted=true;
+        window.tryabisGa?.event('challenge_complete',{cta_location:'world_map'});
+      }
     }catch{active.error=true}
     finally{
       active.sending=false;

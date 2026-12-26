@@ -1,0 +1,25 @@
+{
+  "utm_source": [
+    "youtube",
+    "x",
+    "linkedin",
+    "tiktok",
+    "instagram",
+    "facebook",
+    "newsletter"
+  ],
+  "utm_medium": [
+    "social",
+    "paid_social",
+    "organic_social",
+    "cpc",
+    "video",
+    "email",
+    "referral"
+  ],
+  "utm_campaign": [
+    "tryabis_launch",
+    "tryabis_challenge",
+    "tryabis_reserve_adapter"
+  ]
+}

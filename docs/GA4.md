@@ -21,7 +21,13 @@ Never send site URL, prompts, booking fields, emails, or map receipt IDs.
 
 Events before consent are dropped. Decline or withdraw unloads gtag and clears `_ga` cookies.
 
-`send_page_view` is false. After consent, one explicit `page_view` is sent with sanitized `page_location` / `page_referrer` (UTM / gclid / gbraid / wbraid only). Custom events include the same location fields.
+`send_page_view` is false. After consent, one explicit `page_view` is sent with sanitized `page_location` / `page_referrer`. Custom events include the same location fields.
+
+GA location query is **default deny**. Only keys in `src/ga-utm-allowlist.json` may appear, and only when the value is an exact member of that key's allowlist (one decode; double-encoded values are dropped). `utm_content`, `utm_term`, `utm_id`, `gclid`, `gbraid`, and `wbraid` are not sent. Fragments, userinfo, and unknown query keys are stripped. This filter applies only to GA4 `page_location` / `page_referrer`; the browser URL and on-page links are unchanged.
+
+`challenge_complete` fires once per map ticket, and only after a successful POST whose body passes `snapshot()`. HTTP 503 does not emit the event.
+
+Local isolation only: `HD_ISOLATED_MAP_MOCK=ok|fail` may stub `/api/participation` **when `VERCEL` is unset**. Never set this on Vercel.
 
 Do not patch `fetch`, `sendBeacon`, `XMLHttpRequest`, or `dataLayer.push`. Enhanced-measurement auto events may still attach the browser URL; keep Form interactions off.
 

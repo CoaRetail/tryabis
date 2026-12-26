@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
     "challenge:gate": "node scripts/challenge-url-gate.mjs",
-    "ga:gate": "node scripts/ga-events-gate.mjs"
+    "ga:gate": "node scripts/ga-events-gate.mjs && node scripts/ga-utm-sanitize.test.mjs"
   },
   "dependencies": {
     "next": "^15.5.7",

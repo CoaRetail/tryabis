@@ -26,7 +26,10 @@ for (const name of events) {
 assert.doesNotMatch(src, /queue/);
 assert.doesNotMatch(src, /video_click|pricing_click/);
 assert.match(src, /if \(!loaded\) return/);
-assert.match(src, /utm_source/);
+assert.match(src, /gaUtmAllowlist/);
+assert.match(src, /allowedGaUtmValue/);
+assert.match(readFileSync(join(root, "src/ga-utm-allowlist.json"), "utf8"), /utm_source/);
+assert.doesNotMatch(src, /gclid|gbraid|wbraid/);
 assert.match(src, /clearGaCookies/);
 assert.match(src, /cookie_domain: location\.hostname/);
 assert.match(src, /send_page_view: false/);

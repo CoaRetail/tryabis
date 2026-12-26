@@ -10,7 +10,6 @@
     'illustration_demo_open',
   ]);
   const PARAMS = new Set(['agent_name', 'language', 'cta_location', 'demo_type']);
-  const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'gclid', 'gbraid', 'wbraid'];
   const STORAGE = 'tryabis_ga_consent';
   const cfg = JSON.parse(document.getElementById('site-config')?.textContent || '{}');
   const id = typeof cfg.gaMeasurementId === 'string' ? cfg.gaMeasurementId.trim() : '';
@@ -30,13 +29,27 @@
     return document.documentElement.lang === 'en' ? 'en' : 'ja';
   }
 
+  function allowedGaUtmValue(key, raw) {
+    const allowed = cfg.gaUtmAllowlist && cfg.gaUtmAllowlist[key];
+    if (!Array.isArray(allowed) || typeof raw !== 'string' || !raw) return false;
+    return allowed.includes(raw);
+  }
+
   function sanitizeUrlString(href) {
     if (!href || typeof href !== 'string') return '';
     try {
       const u = new URL(href, location.origin);
       const q = new URLSearchParams();
-      for (const key of UTM) {
-        if (u.searchParams.has(key)) q.set(key, u.searchParams.get(key) || '');
+      const keys = cfg.gaUtmAllowlist && typeof cfg.gaUtmAllowlist === 'object'
+        ? Object.keys(cfg.gaUtmAllowlist)
+        : [];
+      for (const key of keys) {
+        const values = u.searchParams.getAll(key);
+        if (values.length === 0) continue;
+        const unique = [...new Set(values)];
+        if (unique.length !== 1) continue;
+        if (!allowedGaUtmValue(key, unique[0])) continue;
+        q.set(key, unique[0]);
       }
       u.search = q.toString();
       u.hash = '';
