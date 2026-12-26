@@ -10,7 +10,6 @@
     'illustration_demo_open',
   ]);
   const PARAMS = new Set(['agent_name', 'language', 'cta_location', 'demo_type']);
-  const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'gclid', 'gbraid', 'wbraid'];
   const STORAGE = 'tryabis_ga_consent';
   const cfg = JSON.parse(document.getElementById('site-config')?.textContent || '{}');
   const id = typeof cfg.gaMeasurementId === 'string' ? cfg.gaMeasurementId.trim() : '';
@@ -30,13 +29,27 @@
     return document.documentElement.lang === 'en' ? 'en' : 'ja';
   }
 
+  function allowedGaUtmValue(key, raw) {
+    const allowed = cfg.gaUtmAllowlist && cfg.gaUtmAllowlist[key];
+    if (!Array.isArray(allowed) || typeof raw !== 'string' || !raw) return false;
+    return allowed.includes(raw);
+  }
+
   function sanitizeUrlString(href) {
     if (!href || typeof href !== 'string') return '';
     try {
       const u = new URL(href, location.origin);
       const q = new URLSearchParams();
-      for (const key of UTM) {
-        if (u.searchParams.has(key)) q.set(key, u.searchParams.get(key) || '');
+      const keys = cfg.gaUtmAllowlist && typeof cfg.gaUtmAllowlist === 'object'
+        ? Object.keys(cfg.gaUtmAllowlist)
+        : [];
+      for (const key of keys) {
+        const values = u.searchParams.getAll(key);
+        if (values.length === 0) continue;
+        const unique = [...new Set(values)];
+        if (unique.length !== 1) continue;
+        if (!allowedGaUtmValue(key, unique[0])) continue;
+        q.set(key, unique[0]);
       }
       u.search = q.toString();
       u.hash = '';
@@ -98,8 +111,8 @@
       send_page_view: false,
       page_location: loc.page_location,
       page_referrer: loc.page_referrer,
-      cookie_domain: location.hostname,
-      cookie_flags: 'SameSite=Lax',
+      cookie_domain: 'none',
+      cookie_flags: location.protocol === 'https:' ? 'SameSite=Lax;Secure' : 'SameSite=Lax',
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
@@ -119,8 +132,9 @@
     document.cookie.split(';').forEach((part) => {
       const name = part.split('=')[0].trim();
       if (!/^(_ga|_gid|_gat|_gcl|_dc_gtm)/.test(name)) return;
-      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
-      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=' + host;
+      const expire = '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      document.cookie = name + expire;
+      document.cookie = name + expire + ';domain=' + host;
     });
   }
 

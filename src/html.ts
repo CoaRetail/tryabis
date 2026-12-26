@@ -12,6 +12,7 @@ import {
   type Locale,
 } from "./config";
 import { gaEnabled, gaMeasurementId } from "./ga";
+import { GA_UTM_ALLOWLIST } from "./ga-utm";
 
 const template = readFileSync(join(process.cwd(), "content/lp.html"), "utf8");
 
@@ -56,6 +57,7 @@ export function renderLp(lang: Locale, origin: string, indexable: boolean): stri
     challengeBusinessUrl: challengeBusinessUrl(),
     gaEnabled: gaEnabled(),
     gaMeasurementId: gaMeasurementId(),
+    gaUtmAllowlist: GA_UTM_ALLOWLIST,
   });
 
   let html = template

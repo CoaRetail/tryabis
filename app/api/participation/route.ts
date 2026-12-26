@@ -25,6 +25,17 @@ function unavailable() {
   return reply({ error: "unavailable" }, 503);
 }
 
+function isolatedMapMock(): "ok" | "fail" | null {
+  if (process.env.VERCEL || process.env.VERCEL_URL) return null;
+  const mode = process.env.HD_ISOLATED_MAP_MOCK?.trim();
+  if (mode === "ok" || mode === "fail") return mode;
+  return null;
+}
+
+function mockTotals() {
+  return reply({ counts: { JP: 1 }, asOf: Date.now() });
+}
+
 async function aggregate() {
   const sql = getSql();
   if (!sql) return reply({ counts: {}, asOf: Date.now() });
@@ -62,6 +73,9 @@ function clientKey(request: Request) {
 }
 
 export async function GET() {
+  const mock = isolatedMapMock();
+  if (mock === "fail") return unavailable();
+  if (mock === "ok") return mockTotals();
   try {
     return await aggregate();
   } catch {
@@ -70,6 +84,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const mock = isolatedMapMock();
+  if (mock === "fail") return unavailable();
+  if (mock === "ok") return mockTotals();
   if (!allowedOrigin(request)) return reply({ error: "origin" }, 403);
   if (!rateLimit(clientKey(request))) return reply({ error: "rate" }, 429);
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") {
