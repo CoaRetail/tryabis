@@ -269,11 +269,13 @@
  <button class="plain" id="native-share" data-en="More sharing options">その他の方法で共有</button>
 </dialog>
 <div id="toast" role="status"></div>
-<div id="ga-consent" hidden>
- <p data-en="Optional Google Analytics after you agree. We do not send your site URL, prompts, booking details, or map IDs. You can change this anytime from Analytics cookies in the footer.">任意のGoogle Analyticsです。同意後のみ計測します。店舗URL、プロンプト、予約内容、地図のIDは送りません。フッターの「アクセス解析」からいつでも変更できます。</p>
- <div>
-  <button type="button" id="ga-consent-yes" class="btn primary" data-en="Agree">同意する</button>
-  <button type="button" id="ga-consent-no" class="plain" data-en="Decline">同意しない</button>
+<dialog id="ga-consent" aria-labelledby="ga-consent-h" aria-describedby="ga-consent-copy">
+ <button type="button" class="close" id="ga-consent-close" aria-label="閉じる / Close"><svg class="i"><use href="#close"/></svg></button>
+ <h2 id="ga-consent-h" data-en="Cookie Preferences">Cookieの使用について</h2>
+ <p id="ga-consent-copy" data-en="We use Google Analytics to understand how our website is used and improve our services. We do not send your business URL, AI prompts, or booking details to Google Analytics.">サービスの改善と利用状況の分析のため、Google Analyticsを使用しています。入力された店舗URL、AIへのプロンプト、予約内容はアクセス解析に送信しません。</p>
+ <div class="ga-consent-actions">
+  <button type="button" id="ga-consent-yes" class="btn outline" data-en="Accept">同意する</button>
+  <button type="button" id="ga-consent-no" class="btn outline" data-en="Decline">同意しない</button>
  </div>
-</div>
+</dialog>
 </body></html>
