@@ -20,8 +20,6 @@
     openPrefs() {},
   };
 
-  if (!enabled) return;
-
   let loaded = false;
   let pageViewSent = false;
 
@@ -160,12 +158,12 @@
 
   function hideBanner() {
     const el = banner();
-    if (el) el.hidden = true;
+    if (el && typeof el.close === 'function' && el.open) el.close();
   }
 
   function showBanner() {
     const el = banner();
-    if (el) el.hidden = false;
+    if (el && typeof el.showModal === 'function' && !el.open) el.showModal();
   }
 
   function grant() {
@@ -173,7 +171,7 @@
       localStorage.setItem(STORAGE, 'granted');
     } catch {}
     hideBanner();
-    loadTag();
+    if (enabled) loadTag();
   }
 
   function deny() {
@@ -181,7 +179,7 @@
       localStorage.setItem(STORAGE, 'denied');
     } catch {}
     hideBanner();
-    unloadTag();
+    if (enabled) unloadTag();
   }
 
   const prefs = document.getElementById('ga-prefs');
@@ -200,6 +198,7 @@
   prefs?.addEventListener('click', () => showBanner());
   document.getElementById('ga-consent-yes')?.addEventListener('click', grant);
   document.getElementById('ga-consent-no')?.addEventListener('click', deny);
+  document.getElementById('ga-consent-close')?.addEventListener('click', hideBanner);
 
   let consent = '';
   try {
@@ -207,6 +206,7 @@
   } catch {
     consent = '';
   }
-  if (consent === 'granted') loadTag();
-  else if (consent !== 'denied') showBanner();
+  if (consent === 'granted') {
+    if (enabled) loadTag();
+  } else if (consent !== 'denied') showBanner();
 })();
