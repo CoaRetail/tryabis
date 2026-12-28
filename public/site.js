@@ -215,7 +215,7 @@ $('test-agents').addEventListener('click',e=>{
  if(a)track('ai_agent_click',{agent_name:a.textContent.trim(),cta_location:'reserve_demo'});
 });
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[data-abis="/download"]');
+ const a=e.target.closest('a[data-abis^="/download"]');
  if(a)track('download_click',{cta_location:'product'});
 });
 $('copy-share').onclick=()=>copyFrom('share-text');

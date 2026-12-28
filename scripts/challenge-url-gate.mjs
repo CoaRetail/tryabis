@@ -47,7 +47,7 @@ const promptChecks = [
   ["hold JA", () => lpHtml.includes("AI予約デモは一時的に利用できません。")],
   ["hold EN", () => lpHtml.includes("The AI booking demo is temporarily unavailable.")],
   ["no coming-soon leftover", () => !lpHtml.includes("公開準備中") && !lpHtml.includes("coming soon") && !lpHtml.includes("新規受付は現在準備中")],
-  ["download CTA", () => lpHtml.includes("ABISをダウンロード") && lpHtml.includes('data-en="Download ABIS"')],
+  ["download CTA", () => lpHtml.includes("AI予約を10日間無料で試す") && lpHtml.includes('data-en="Try AI booking free for 10 days"') && lpHtml.includes('data-abis="/download#starter"') && lpHtml.includes("https://abis.coaretail.com/ja/download#starter")],
   ["no developer hold", () => !lpHtml.includes("このデプロイでは予約")],
   ["five public agents", () => {
     const block = /const agents=\[[\s\S]*?\];/.exec(siteJs)?.[0] || "";
