@@ -23,7 +23,7 @@ Events before consent are dropped. Decline or withdraw unloads gtag and clears `
 
 `send_page_view` is false. After consent, one explicit `page_view` is sent with sanitized `page_location` / `page_referrer`. Custom events include the same location fields.
 
-GA location query is **default deny**. Only keys in `src/ga-utm-allowlist.json` may appear, and only when the value is an exact member of that key's allowlist (one decode; double-encoded values are dropped). `utm_content`, `utm_term`, `utm_id`, `gclid`, `gbraid`, and `wbraid` are not sent. Fragments, userinfo, and unknown query keys are stripped. This filter applies only to GA4 `page_location` / `page_referrer`; the browser URL and on-page links are unchanged.
+GA location query is **default deny**. Only keys in `src/ga-utm-allowlist.json` may appear, and only when the value is an exact member of that key's allowlist (one decode; double-encoded values are dropped). `gclid`, `gbraid`, `wbraid`, `utm_term`, and unknown query keys are never sent. `utm_content` and `utm_id` are sent only for exact allowlisted values. Fragments and userinfo are stripped. This filter applies only to GA4 `page_location` / `page_referrer`; the browser URL and on-page links are unchanged. Language toggle keeps `location.search`.
 
 `challenge_complete` fires once per map ticket, and only after a successful POST whose body passes `snapshot()`. HTTP 503 does not emit the event.
 

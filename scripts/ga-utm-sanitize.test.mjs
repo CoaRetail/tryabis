@@ -48,6 +48,39 @@ assert.equal(
   `${base}/ja?utm_source=youtube&utm_medium=social&utm_campaign=tryabis_launch`,
 );
 
+const b06 = sanitizeGaUrl(
+  `${base}/ja?utm_source=youtube&utm_medium=paid_video&utm_campaign=abis_global_b06_vrc_202612&utm_content=b06_en_v12&utm_id=24671844840`,
+  base,
+);
+assert.equal(
+  b06,
+  `${base}/ja?utm_source=youtube&utm_medium=paid_video&utm_campaign=abis_global_b06_vrc_202612&utm_content=b06_en_v12&utm_id=24671844840`,
+);
+
+const denyCampaign = sanitizeGaUrl(
+  `${base}/ja?utm_source=youtube&utm_campaign=unknown_campaign`,
+  base,
+);
+assert.equal(denyCampaign, `${base}/ja?utm_source=youtube`);
+
+const denyContent = sanitizeGaUrl(`${base}/ja?utm_source=youtube&utm_content=other_creative`, base);
+assert.equal(denyContent, `${base}/ja?utm_source=youtube`);
+
+const denyId = sanitizeGaUrl(`${base}/ja?utm_source=youtube&utm_id=99999999999`, base);
+assert.equal(denyId, `${base}/ja?utm_source=youtube`);
+
+const denyTemplateId = sanitizeGaUrl(`${base}/ja?utm_id={campaignid}`, base);
+assert.equal(denyTemplateId, `${base}/ja`);
+
+const keepGclidDrop = sanitizeGaUrl(
+  `${base}/en?utm_source=youtube&utm_medium=paid_video&utm_campaign=abis_global_b06_vrc_202612&utm_content=b06_en_v12&utm_id=24671844840&gclid=abc&gbraid=x&wbraid=y`,
+  base,
+);
+assert.equal(
+  keepGclidDrop,
+  `${base}/en?utm_source=youtube&utm_medium=paid_video&utm_campaign=abis_global_b06_vrc_202612&utm_content=b06_en_v12&utm_id=24671844840`,
+);
+
 const denyEmail = sanitizeGaUrl(
   `${base}/ja?utm_source=youtube&utm_campaign=synth.user%40example.com`,
   base,
@@ -78,6 +111,10 @@ assert.equal(hashPii, `${base}/ja`);
 const src = readFileSync(join(root, "public/tryabis-ga.js"), "utf8");
 assert.match(src, /gaUtmAllowlist/);
 assert.match(src, /allowedGaUtmValue/);
-assert.doesNotMatch(src, /gclid|gbraid|wbraid|utm_content|utm_term|utm_id/);
+assert.doesNotMatch(src, /gclid|gbraid|wbraid|utm_term/);
+assert.doesNotMatch(JSON.stringify(allowlist), /\{campaignid\}/);
+assert.ok(Array.isArray(allowlist.utm_id) && allowlist.utm_id.every((v) => typeof v === "string"));
+const siteJs = readFileSync(join(root, "public/site.js"), "utf8");
+assert.match(siteJs, /location\.search/);
 
 console.log("ga-utm-sanitize.test PASS");

@@ -14,12 +14,20 @@
     "organic_social",
     "cpc",
     "video",
+    "paid_video",
     "email",
     "referral"
   ],
   "utm_campaign": [
     "tryabis_launch",
     "tryabis_challenge",
-    "tryabis_reserve_adapter"
+    "tryabis_reserve_adapter",
+    "abis_global_b06_vrc_202612"
+  ],
+  "utm_content": [
+    "b06_en_v12"
+  ],
+  "utm_id": [
+    "24671844840"
   ]
 }

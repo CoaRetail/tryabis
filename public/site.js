@@ -128,7 +128,7 @@ function renderLang(){
  window.challengeMap?.translate();
 }
 for(const id of ['ja','en'])$(id).onclick=()=>{
- location.href='/'+id+(location.hash||'');
+ location.href='/'+id+(location.search||'')+(location.hash||'');
 };
 function menu(open){
  $('menu').setAttribute('aria-expanded',open);$('nav').classList.toggle('open',open);
