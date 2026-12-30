@@ -158,12 +158,12 @@
 
   function hideBanner() {
     const el = banner();
-    if (el && typeof el.close === 'function' && el.open) el.close();
+    if (el) el.hidden = true;
   }
 
   function showBanner() {
     const el = banner();
-    if (el && typeof el.showModal === 'function' && !el.open) el.showModal();
+    if (el) el.hidden = false;
   }
 
   function grant() {
@@ -199,6 +199,13 @@
   document.getElementById('ga-consent-yes')?.addEventListener('click', grant);
   document.getElementById('ga-consent-no')?.addEventListener('click', deny);
   document.getElementById('ga-consent-close')?.addEventListener('click', hideBanner);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const el = banner();
+    if (!el || el.hidden) return;
+    if (document.querySelector('dialog[open]')) return;
+    hideBanner();
+  });
 
   let consent = '';
   try {
